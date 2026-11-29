@@ -471,7 +471,11 @@ export default function OwnerDashboard() {
                                 <Info label="Company" value={req.company || '—'} />
                                 <Info label="Contact" value={req.name || '—'} />
                                 <Info label="Phone" value={req.phone || '—'} />
+                                <Info label="Email" value={req.email || '—'} />
+                                <Info label="Deadline" value={req.deadline || '—'} />
+                                {req.artworkUrl && <div><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8e9099] mb-1">Artwork</p><a href={req.artworkUrl} target="_blank" rel="noreferrer" className="font-body text-sm text-[#FAE500] hover:text-white underline underline-offset-2">{req.artworkName || 'View file'}</a></div>}
                               </div>
+                              {req.requirements && <p className="mt-3 font-body text-sm text-[#C6C6C7] leading-relaxed border-t border-white/10 pt-3"><span className="font-mono uppercase tracking-widest text-[9px] text-[#FAE500] mr-2">Requirements</span>{req.requirements}</p>}
                             </div>
                             <div className="lg:text-right shrink-0 flex lg:flex-col items-center lg:items-end gap-4 lg:gap-1">
                               <div>

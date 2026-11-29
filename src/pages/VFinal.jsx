@@ -173,24 +173,27 @@ export default function VFinal() {
     <div className="bg-[#000d1e] text-[#e2e2e2] font-body selection:bg-[#FAE500] selection:text-[#001B3D] min-h-screen page-fade">
 
       <main>
-        {/* 2. HERO SECTION + SCROLL TO EXPLORE (from V0) */}
+        {/* 2. HERO */}
         <section className="relative min-h-[100svh] w-full flex items-center justify-center overflow-hidden bg-[#001B3D] pt-24 pb-8 sm:pb-12 md:pb-24">
           <div className="absolute inset-0">
-            <img className="w-full h-full object-cover opacity-40 mix-blend-luminosity" alt="Cinematic shot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_bQ3zrbi-oSXZUzHnqQfxGGuSsU0MPa8I0vxu_n5N2O_DZWvLwguIipF-2asTEPdx5rHxBRnfa4c8K46_uoIYLhdqioQR42JFGTjFKxta60BMuWNNmGxsK64rTSrJtTjtIjI3YJNLFTjuOkrQG5bymueHAEX0ekk_bWr_YT3Hx9GJoeLd_SLaZVCxDpHrRFY3W4CtBUCcORwr1L11u8rbvrrNZ-y2cD4DgEMiZEoxlFEnRfnLGqZfPnvx_GnWAwXqrHTazlVPmwo"/>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#001B3D] via-[#001B3D]/30 to-[#001B3D]/50"></div>
+            <img className="w-full h-full object-cover opacity-35 mix-blend-luminosity" alt="Printing and branding production" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_bQ3zrbi-oSXZUzHnqQfxGGuSsU0MPa8I0vxu_n5N2O_DZWvLwguIipF-2asTEPdx5rHxBRnfa4c8K46_uoIYLhdqioQR42JFGTjFKxta60BMuWNNmGxsK64rTSrJtTjtIjI3YJNLFTjuOkrQG5bymueHAEX0ekk_bWr_YT3Hx9GJoeLd_SLaZVCxDpHrRFY3W4CtBUCcORwr1L11u8rbvrrNZ-y2cD4DgEMiZEoxlFEnRfnLGqZfPnvx_GnWAwXqrHTazlVPmwo"/>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#001B3D] via-[#001B3D]/40 to-[#001B3D]/55"></div>
           </div>
-          <div className="relative z-10 text-center px-4 sm:px-6 max-w-5xl mx-auto">
-            <p className="font-headline text-[#FAE500] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-xs sm:text-sm mb-5 md:mb-6 font-bold hero-enter" style={{ animationDelay: '80ms' }}>New Arrival — A/W 24</p>
-            <h1 className="font-headline text-4xl sm:text-6xl md:text-7xl lg:text-[9rem] font-black tracking-tighter leading-[0.95] mb-8 md:mb-12 text-white drop-shadow-[0_0_30px_rgba(0,0,0,0.8)] hero-enter" style={{ animationDelay: '200ms' }}>
-              MADE TO MOVE.<br/>
+          <div className="relative z-10 text-center px-4 sm:px-6 max-w-6xl mx-auto">
+            <p className="font-headline text-[#FAE500] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-xs sm:text-sm mb-5 md:mb-6 font-bold hero-enter" style={{ animationDelay: '80ms' }}>Printing &amp; Branding · Addis Ababa</p>
+            <h1 className="font-headline text-4xl sm:text-6xl md:text-7xl lg:text-[8.5rem] font-black tracking-tighter leading-[0.92] mb-6 md:mb-8 text-white drop-shadow-[0_0_30px_rgba(0,0,0,0.8)] hero-enter" style={{ animationDelay: '200ms' }}>
+              PRINTED WITH<br/>PURPOSE.<br/>
               <span className="text-transparent text-outline-yellow">BUILT IN ADDIS.</span>
             </h1>
+            <p className="font-body text-sm sm:text-base md:text-lg text-[#C6C6C7] leading-relaxed max-w-2xl mx-auto mb-8 md:mb-10 hero-enter" style={{ animationDelay: '280ms' }}>
+              From corporate merchandise to custom apparel, we turn ideas into tangible products.
+            </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center max-w-xl mx-auto hero-enter" style={{ animationDelay: '360ms' }}>
-              <a href="/products" className="bg-[#FAE500] text-[#001B3D] font-headline font-black uppercase tracking-widest px-8 sm:px-12 py-4 sm:py-5 text-base sm:text-lg hover:bg-white transition-colors w-full sm:w-auto text-center scale-100 active:scale-95 duration-200 shadow-[0_0_30px_rgba(250,229,0,0.3)]">
-                Shop Products
+              <a href="#services" className="bg-[#FAE500] text-[#001B3D] font-headline font-black uppercase tracking-widest px-8 sm:px-12 py-4 sm:py-5 text-base sm:text-lg hover:bg-white transition-colors w-full sm:w-auto text-center scale-100 active:scale-95 duration-200 shadow-[0_0_30px_rgba(250,229,0,0.3)]">
+                Explore Our Services
               </a>
-              <a href="/b2b" className="bg-transparent border-2 border-[#FAE500] text-[#FAE500] font-headline font-black uppercase tracking-widest px-8 sm:px-12 py-4 sm:py-5 text-base sm:text-lg hover:bg-[#FAE500] hover:text-[#001B3D] transition-colors w-full sm:w-auto text-center scale-100 active:scale-95 duration-200">
-                Start a Project
+              <a href="/products" className="bg-transparent border-2 border-[#FAE500] text-[#FAE500] font-headline font-black uppercase tracking-widest px-8 sm:px-12 py-4 sm:py-5 text-base sm:text-lg hover:bg-[#FAE500] hover:text-[#001B3D] transition-colors w-full sm:w-auto text-center scale-100 active:scale-95 duration-200">
+                Shop Arada Collection
               </a>
             </div>
           </div>
@@ -202,151 +205,91 @@ export default function VFinal() {
           </div>
         </section>
 
-        {/* 3. SHOP ARADA & B2B SERVICES */}
-        <Reveal as="section" className="bg-[#001B3D] pt-6 sm:pt-10 md:pt-16 pb-8">
-          <div className="flex flex-col gap-4 px-4 md:px-12 max-w-[100rem] mx-auto">
-            <a href="/products" className="relative w-full aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/6] bg-[#001B3D] overflow-hidden group cursor-pointer border border-[#FAE500]/30 hover:border-[#FAE500]/50 block premium-card">
-              <img className="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:opacity-60 transition-all duration-[1200ms] ease-[var(--ease-premium)] group-hover:scale-[1.03]" alt="Apparel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyOTQ8p88aNwT9ogipBnoE5feIEprnasXzTN_wRcG9LZnd0_cQUUe9GVvWZNt4XCRwzlV7txt5FfeQCOpqGHLjb-Ub-YsNhsUhAf8T1Z-8JJ-cCXKA5GUP4EBUV9L_9z3N1UdmNV6C5xVQICEqZYq44h-mHRtMxfc-DCogiWx-MCm2AhWeu02TOAM66NY80ZaQ69HIg4dvwLOnOYM5HfZz5NyCVYo4eZ6WU91K444G7D6v0zjmuv7wtm2-JzVFrC_2eRF4JCNyks8"/>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#001B3D] via-[#001B3D]/40 to-transparent md:bg-gradient-to-r md:from-[#001B3D] md:via-[#001B3D]/60 md:to-transparent flex flex-col justify-end md:justify-center p-6 sm:p-8 md:p-12 lg:p-24">
-                <h2 className="font-headline text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter text-white mb-2 md:mb-4">Shop<br className="hidden sm:block"/> Arada</h2>
-                <p className="font-mono text-[10px] sm:text-xs text-[#FAE500] tracking-[0.2em] uppercase mb-4 md:mb-8">Premium Urban Silhouettes</p>
-                <div className="font-headline text-[10px] sm:text-xs font-bold tracking-widest uppercase flex items-center gap-4 text-white">
-                  Explore Apparel <div className="w-10 md:w-12 h-[1px] bg-white group-hover:w-24 group-hover:bg-[#FAE500] transition-all duration-500"></div>
-                </div>
-              </div>
-            </a>
+        {/* 3. SERVICES - immediately after hero */}
+        <Reveal as="section" id="services" className="py-16 md:py-24 px-4 md:px-12 max-w-[100rem] mx-auto border-t border-white/10">
+          <div className="mb-10 md:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-[#FAE500] mb-3 block">Printing &amp; Corporate Branding</span>
+              <h2 className="font-headline text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[0.9] text-white">
+                What We<br/><span className="text-transparent text-outline-yellow">Produce.</span>
+              </h2>
+            </div>
+            <p className="font-body text-sm md:text-base text-[#C6C6C7] leading-relaxed max-w-md">
+              Corporate merchandise, branded apparel, and promotional products — produced in Addis for businesses, events, and organizations.
+            </p>
+          </div>
 
-            <a href="/b2b" className="relative w-full aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/6] bg-[#001B3D] overflow-hidden group cursor-pointer border border-[#FAE500]/30 hover:border-[#FAE500]/50 block premium-card">
-              <img className="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:opacity-60 transition-all duration-[1200ms] ease-[var(--ease-premium)] group-hover:scale-[1.03]" alt="Print" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIxgT1FMtN6gkr41jQ-StFkYrp11MinhBh4xpqw1MJ5cNQvieX3aTE2UgSfkcpuBCBCjLLinJ2A8SyY4HGgDGQge2lJnI2hdEVkA9FY-UIMEboMC771PlehQS50-71TbzK-SFFj7SdDEOKO0Ix3eMse4XyckGhivVvt94Pb3mjIGjx3kPdjiHx8ta3guE1zJXB0JgOvexuPqCwk82xpVow_l3W7hVgd3sZtgglSpyFskSjgkGOunH4ypwGp3P5wj3s-Kd7_5OjHe4"/>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#001B3D] via-[#001B3D]/40 to-transparent md:bg-gradient-to-l md:from-[#001B3D] md:via-[#001B3D]/60 md:to-transparent flex flex-col justify-end md:justify-center items-start md:items-end text-left md:text-right p-6 sm:p-8 md:p-12 lg:p-24">
-                <h2 className="font-headline text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter text-white mb-2 md:mb-4">B2B<br className="hidden sm:block"/> Services</h2>
-                <p className="font-mono text-[10px] sm:text-xs text-[#FAE500] tracking-[0.2em] uppercase mb-4 md:mb-8">For Brands, Teams & Businesses</p>
-                <div className="font-headline text-[10px] sm:text-xs font-bold tracking-widest uppercase flex items-center gap-4 text-white md:flex-row-reverse">
-                  Explore B2B <div className="w-10 md:w-12 h-[1px] bg-white group-hover:w-24 group-hover:bg-[#FAE500] transition-all duration-500"></div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+            {[
+              { icon: 'inventory_2', title: 'Corporate Merchandise', desc: 'Branded items your team and clients actually use — consistent, quality, on time.' },
+              { icon: 'checkroom', title: 'Custom Apparel & Uniforms', desc: 'T-shirts, hoodies, polos, and staff uniforms printed with your identity.' },
+              { icon: 'shopping_bag', title: 'Tote Bags & Promo Products', desc: 'Totes, mugs, pens, notebooks, and promotional items for campaigns and events.' },
+              { icon: 'campaign', title: 'Banners, Stickers & Packaging', desc: 'Signage, event backdrops, stickers, labels, and packaging that get noticed.' },
+            ].map((s, i) => (
+              <div key={s.title} className="border border-white/10 bg-[#000d1e]/50 p-6 md:p-7 premium-card group">
+                <div className="flex items-start justify-between mb-5">
+                  <div className="w-11 h-11 border border-[#FAE500]/35 flex items-center justify-center group-hover:bg-[#FAE500]/10 transition-colors">
+                    <span className="material-symbols-outlined text-[#FAE500]">{s.icon}</span>
+                  </div>
+                  <span className="font-mono text-[10px] text-white/20 uppercase tracking-[0.3em]">0{i + 1}</span>
                 </div>
+                <h3 className="font-headline text-xl font-black uppercase tracking-tighter text-white mb-2 leading-tight">{s.title}</h3>
+                <p className="font-body text-sm text-[#C6C6C7] leading-relaxed">{s.desc}</p>
               </div>
+            ))}
+          </div>
+
+          <div className="mt-6 md:mt-8 border border-[#FAE500]/20 bg-[#FAE500]/[0.04] p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div>
+              <p className="font-headline text-xl md:text-2xl font-black uppercase tracking-tighter text-white">Need a quote for your company?</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8e9099] mt-1">Select products, quantities, and send your requirements — we’ll get back to you</p>
+            </div>
+            <a href="/b2b" className="shrink-0 inline-flex items-center justify-center bg-[#FAE500] text-[#001B3D] font-headline font-black uppercase tracking-[0.2em] px-7 py-4 text-[11px] hover:bg-white transition-colors">
+              Request a Quotation
             </a>
           </div>
         </Reveal>
 
-        {/* 4. NEW DESIGNS (Trending) */}
-        <section id="shop" className="py-16 md:py-24 bg-[#001B3D] relative overflow-hidden">
-          <div className="absolute -top-24 -left-16 w-72 h-72 bg-[#FAE500]/10 rounded-full blur-3xl pointer-events-none"></div>
-          <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none"></div>
-          <div className="max-w-7xl mx-auto px-4 md:px-12 relative">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-16 border-b border-white/10 pb-6 md:pb-8">
+        {/* 5. THE ARADA COLLECTION - secondary identity */}
+        <Reveal as="section" id="shop" className="py-16 md:py-24 bg-[#00142D] border-y border-white/10">
+          <div className="max-w-[100rem] mx-auto px-4 md:px-12">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-14 gap-4">
               <div>
-                <span className="font-mono text-[#FAE500] tracking-[0.3em] uppercase text-[10px] bg-[#FAE500]/10 border border-[#FAE500]/20 px-3 py-1 rounded-full inline-block mb-4">New Designs</span>
-                <h2 className="font-headline text-4xl md:text-6xl font-black tracking-tighter uppercase text-white">Trending Now</h2>
+                <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-[#FAE500] mb-3 block">Secondary Identity</span>
+                <h2 className="font-headline text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter text-white leading-[0.9]">
+                  The Arada<br/><span className="text-transparent text-outline-yellow">Collection.</span>
+                </h2>
+                <p className="mt-4 font-body text-sm md:text-base text-[#C6C6C7] leading-relaxed max-w-xl">
+                  Our own apparel label — original graphic tees, hoodies, and streetwear pieces designed and printed in Addis.
+                </p>
               </div>
-              <a className="font-mono text-xs text-[#C6C6C7] hover:text-[#FAE500] transition-colors uppercase tracking-[0.2em] mt-4 md:mt-0" href="/products">View Products</a>
+              <a className="shrink-0 font-mono text-xs text-[#C6C6C7] hover:text-[#FAE500] transition-colors uppercase tracking-[0.2em] border border-white/15 hover:border-[#FAE500]/40 px-5 py-3" href="/products">View Products</a>
             </div>
-            
+
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 md:gap-8 items-stretch">
               {[
-                { title: "Arada Core Tee", mat: "Heavyweight 300GSM Cotton", price: "1200 ETB", tag: "SOLD OUT", tagColor: "bg-red-500/90 text-white", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBRgSRpv3nZGbwOkc8-N0_AA4fsAVIZsb4beRmXSUHQZxm2uNDlXIRGWUkWcgaf8tFXYD3rwSL1Z1YKaNWL0QCI7SY3cj_DkHS3Ol9oX7ndF-vxwPj9Pij-F43lqjAE_jhRuoS-lJ4CtDCo9mPgN5UULz6he5Gjj9kjhrjoZETwUv4mKN3wI8YvBVhKC5pCZ-EjH1R1AxWVA9t8qswsHlhsSAxMY_kB7CLBWaJ4GTUE0nIx6t63_y7iK8mS9poK5zXHf58IHVGEofY" },
-                { title: "Kinetic Hoodie", mat: "Brushed Fleece Lining", price: "2500 ETB", tag: "IN STOCK", tagColor: "bg-[#FAE500] text-[#001B3D]", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDXiruRApy-kp3NYkTsxIarJ2QMvty_4m6jvUyb7NzoyJ7l7us_r2rsR_6e_VtSJ7PFyUBoZFhWGOHlrRdsyEsi066N2CtFW9tYNYH2XAlmvrXpSVQfBKdzLAcm_q765lxRbJd0tJkkDtf4Fier7EN6NZV4jBLYJE0RWh-FJo9NFqb5-KgrbedQt11IUW_pC11DogvE04qzKutKQQVDO-lo-41xrPm_4zEM53apwUJLXq6t1lJWOlMb6XSNmQ1GiLjnFoS9jOpSD6s" },
-                { title: "Utility Tote", mat: "Industrial Grade Canvas", price: "850 ETB", tag: "LIMITED", tagColor: "bg-white/90 text-[#001B3D]", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBqo2lg4dIkWdGWCAZoa1ZVjXJ5QEKsjvR6fstdRPSLBccDbziTg94TWmmJ74HwKD6JOd-Zqv9VbSp1MgyRReB9Vi9Fp1NxlrVrfAcqVRPkkQEbIjc8w0RWdSLjpQXuYLbDlgN2g2KuTF3TP1Q2DHpdd2pYidkuI50dvTG67euIZiDPM8sAn3AK166CPbv-CC5lc-DoocRhc2HS-oHmE2v-U2gLrXkDM0BNQxqzEOdByxjn1bpiex4xeupqQN31gQoPFiGnGZYK6bM" },
-                { title: "Signature Cap", mat: "Structured Cotton Twill", price: "700 ETB", tag: "NEW", tagColor: "bg-[#FAE500] text-[#001B3D]", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCyOTQ8p88aNwT9ogipBnoE5feIEprnasXzTN_wRcG9LZnd0_cQUUe9GVvWZNt4XCRwzlV7txt5FfeQCOpqGHLjb-Ub-YsNhsUhAf8T1Z-8JJ-cCXKA5GUP4EBUV9L_9z3N1UdmNV6C5xVQICEqZYq44h-mHRtMxfc-DCogiWx-MCm2AhWeu02TOAM66NY80ZaQ69HIg4dvwLOnOYM5HfZz5NyCVYo4eZ6WU91K444G7D6v0zjmuv7wtm2-JzVFrC_2eRF4JCNyks8" }
+                { title: "Arada Core Tee", mat: "Heavyweight Cotton", price: "1200 ETB", tag: "SOLD OUT", tagColor: "bg-red-500/90 text-white", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBRgSRpv3nZGbwOkc8-N0_AA4fsAVIZsb4beRmXSUHQZxm2uNDlXIRGWUkWcgaf8tFXYD3rwSL1Z1YKaNWL0QCI7SY3cj_DkHS3Ol9oX7ndF-vxwPj9Pij-F43lqjAE_jhRuoS-lJ4CtDCo9mPgN5UULz6he5Gjj9kjhrjoZETwUv4mKN3wI8YvBVhKC5pCZ-EjH1R1AxWVA9t8qswsHlhsSAxMY_kB7CLBWaJ4GTUE0nIx6t63_y7iK8mS9poK5zXHf58IHVGEofY" },
+                { title: "Kinetic Hoodie", mat: "Brushed Fleece", price: "2500 ETB", tag: "IN STOCK", tagColor: "bg-[#FAE500] text-[#001B3D]", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDXiruRApy-kp3NYkTsxIarJ2QMvty_4m6jvUyb7NzoyJ7l7us_r2rsR_6e_VtSJ7PFyUBoZFhWGOHlrRdsyEsi066N2CtFW9tYNYH2XAlmvrXpSVQfBKdzLAcm_q765lxRbJd0tJkkDtf4Fier7EN6NZV4jBLYJE0RWh-FJo9NFqb5-KgrbedQt11IUW_pC11DogvE04qzKutKQQVDO-lo-41xrPm_4zEM53apwUJLXq6t1lJWOlMb6XSNmQ1GiLjnFoS9jOpSD6s" },
+                { title: "Utility Tote", mat: "Industrial Canvas", price: "850 ETB", tag: "LIMITED", tagColor: "bg-white/90 text-[#001B3D]", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBqo2lg4dIkWdGWCAZoa1ZVjXJ5QEKsjvR6fstdRPSLBccDbziTg94TWmmJ74HwKD6JOd-Zqv9VbSp1MgyRReB9Vi9Fp1NxlrVrfAcqVRPkkQEbIjc8w0RWdSLjpQXuYLbDlgN2g2KuTF3TP1Q2DHpdd2pYidkuI50dvTG67euIZiDPM8sAn3AK166CPbv-CC5lc-DoocRhc2HS-oHmE2v-U2gLrXkDM0BNQxqzEOdByxjn1bpiex4xeupqQN31gQoPFiGnGZYK6bM" },
+                { title: "Signature Cap", mat: "Cotton Twill", price: "700 ETB", tag: "NEW", tagColor: "bg-[#FAE500] text-[#001B3D]", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCyOTQ8p88aNwT9ogipBnoE5feIEprnasXzTN_wRcG9LZnd0_cQUUe9GVvWZNt4XCRwzlV7txt5FfeQCOpqGHLjb-Ub-YsNhsUhAf8T1Z-8JJ-cCXKA5GUP4EBUV9L_9z3N1UdmNV6C5xVQICEqZYq44h-mHRtMxfc-DCogiWx-MCm2AhWeu02TOAM66NY80ZaQ69HIg4dvwLOnOYM5HfZz5NyCVYo4eZ6WU91K444G7D6v0zjmuv7wtm2-JzVFrC_2eRF4JCNyks8" }
               ].map((item, i) => (
-                <div key={i} className="group flex h-full flex-col rounded-xl sm:rounded-2xl p-2.5 sm:p-4 bg-white/[0.06] backdrop-blur-xl border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.25)] hover:bg-white/[0.1] hover:border-[#FAE500]/35 hover:shadow-[0_12px_40px_rgba(250,229,0,0.12)] transition-all duration-300">
+                <a key={i} href="/products" className="group flex h-full flex-col rounded-xl sm:rounded-2xl p-2.5 sm:p-4 bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] hover:border-[#FAE500]/30 transition-all duration-300 premium-card">
                   <div className="relative aspect-square rounded-lg sm:rounded-xl overflow-hidden bg-[#00142D]/50 border border-white/10">
                     <img className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" alt={item.title} src={item.img}/>
-                    <div className={`absolute top-2 left-2 sm:top-4 sm:left-4 font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 sm:px-3 sm:py-1 rounded-sm backdrop-blur-md ${item.tagColor}`}>
+                    <div className={`absolute top-2 left-2 sm:top-4 sm:left-4 font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 sm:px-3 sm:py-1 rounded-sm ${item.tagColor}`}>
                       {item.tag}
                     </div>
                   </div>
                   <div className="mt-3 sm:mt-5 flex flex-1 justify-between items-end gap-2 sm:gap-4 px-0.5 sm:px-1">
                     <div className="min-w-0">
-                      <h3 className="font-headline font-black text-xs sm:text-base lg:text-lg xl:text-xl uppercase text-white tracking-tight leading-tight line-clamp-2">{item.title}</h3>
-                      <p className="font-mono text-[9px] sm:text-[10px] text-[#C6C6C7]/80 mt-1 sm:mt-2 leading-relaxed line-clamp-1 sm:line-clamp-2">{item.mat}</p>
+                      <h3 className="font-headline font-black text-xs sm:text-base lg:text-lg uppercase text-white tracking-tight leading-tight line-clamp-2">{item.title}</h3>
+                      <p className="font-mono text-[9px] sm:text-[10px] text-[#C6C6C7]/80 mt-1 sm:mt-2 line-clamp-1">{item.mat}</p>
                     </div>
-                    <div className="shrink-0 text-right">
-                      <div className="hidden sm:flex h-4 mb-2 justify-end opacity-40">
-                         {[1, 2, 1, 1, 3, 1, 2, 1].map((w, j) => <div key={j} className="bg-white h-full ml-[2px]" style={{ width: `${w}px` }}></div>)}
-                      </div>
-                      <span className="font-headline font-bold text-[#FAE500] text-[11px] sm:text-sm whitespace-nowrap">{item.price}</span>
-                    </div>
+                    <span className="shrink-0 font-headline font-bold text-[#FAE500] text-[11px] sm:text-sm whitespace-nowrap">{item.price}</span>
                   </div>
-                </div>
+                </a>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* 5. ARTWORK TO WEAR */}
-        <Reveal as="section" id="services" className="py-16 md:py-24 border-t border-white/10 px-4 md:px-12 max-w-[100rem] mx-auto">
-          <div className="mb-10 md:mb-14">
-            <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-[#FAE500] mb-3 block">B2B Services</span>
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-end">
-              <h2 className="md:col-span-8 font-headline text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.85] text-white">
-                Artwork<br/><span className="text-transparent text-outline-yellow">to Wear.</span>
-              </h2>
-              <p className="md:col-span-4 font-body text-sm md:text-base text-[#C6C6C7] leading-relaxed max-w-md md:justify-self-end">
-                A simple path from your file to finished pieces â€” one-off samples or full runs, printed in Addis.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
-            <article className="relative min-h-[360px] sm:min-h-[420px] md:min-h-[520px] overflow-hidden border border-white/10 bg-[#00142D] group">
-              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_bQ3zrbi-oSXZUzHnqQfxGGuSsU0MPa8I0vxu_n5N2O_DZWvLwguIipF-2asTEPdx5rHxBRnfa4c8K46_uoIYLhdqioQR42JFGTjFKxta60BMuWNNmGxsK64rTSrJtTjtIjI3YJNLFTjuOkrQG5bymueHAEX0ekk_bWr_YT3Hx9GJoeLd_SLaZVCxDpHrRFY3W4CtBUCcORwr1L11u8rbvrrNZ-y2cD4DgEMiZEoxlFEnRfnLGqZfPnvx_GnWAwXqrHTazlVPmwo" alt="" className="absolute inset-0 w-full h-full object-cover opacity-55 grayscale-[15%] group-hover:opacity-70 transition-opacity duration-700 motion-reduce:transition-none" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#000d1e] via-[#000d1e]/45 to-transparent"></div>
-              <div className="absolute top-5 left-5 sm:top-6 sm:left-6">
-                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#FAE500] border border-[#FAE500]/40 bg-[#000d1e]/60 px-3 py-1.5">01 / Files & prep</span>
-              </div>
-              <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 md:p-7">
-                <p className="font-headline text-[4.5rem] sm:text-[5.5rem] md:text-[6.5rem] font-black leading-[0.8] text-white/10 -mb-2 sm:-mb-3 select-none" aria-hidden="true">01</p>
-                <h3 className="font-headline text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-white mb-2">Share Artwork</h3>
-                <p className="font-body text-sm text-[#C6C6C7] leading-relaxed mb-4">Send your design, logo, or idea. We check scale, color, and placement for the piece.</p>
-                <ul className="space-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#C6C6C7]">
-                  <li className="flex items-center gap-3"><span className="w-4 h-px bg-[#FAE500]"></span>AI, PSD, PNG or sketch</li>
-                  <li className="flex items-center gap-3"><span className="w-4 h-px bg-[#FAE500]"></span>Scale & placement check</li>
-                  <li className="flex items-center gap-3"><span className="w-4 h-px bg-[#FAE500]"></span>One-off or bulk brief</li>
-                </ul>
-              </div>
-            </article>
-
-            <article className="relative min-h-[360px] sm:min-h-[420px] md:min-h-[520px] overflow-hidden border border-white/10 bg-[#00142D] group">
-              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIxgT1FMtN6gkr41jQ-StFkYrp11MinhBh4xpqw1MJ5cNQvieX3aTE2UgSfkcpuBCBCjLLinJ2A8SyY4HGgDGQge2lJnI2hdEVkA9FY-UIMEboMC771PlehQS50-71TbzK-SFFj7SdDEOKO0Ix3eMse4XyckGhivVvt94Pb3mjIGjx3kPdjiHx8ta3guE1zJXB0JgOvexuPqCwk82xpVow_l3W7hVgd3sZtgglSpyFskSjgkGOunH4ypwGp3P5wj3s-Kd7_5OjHe4" alt="" className="absolute inset-0 w-full h-full object-cover opacity-55 grayscale-[15%] group-hover:opacity-70 transition-opacity duration-700 motion-reduce:transition-none" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#000d1e] via-[#000d1e]/45 to-transparent"></div>
-              <div className="absolute top-5 left-5 sm:top-6 sm:left-6">
-                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#001B3D] bg-[#FAE500] px-3 py-1.5 font-bold">02 / Method & make</span>
-              </div>
-              <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 md:p-7">
-                <p className="font-headline text-[4.5rem] sm:text-[5.5rem] md:text-[6.5rem] font-black leading-[0.8] text-[#FAE500]/10 -mb-2 sm:-mb-3 select-none" aria-hidden="true">02</p>
-                <h3 className="font-headline text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-white mb-2">We Print</h3>
-                <p className="font-body text-sm text-[#C6C6C7] leading-relaxed mb-4">DTG or heat-press, chosen to fit fabric, detail, and quantity â€” color-matched for a clean finish.</p>
-                <ul className="space-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#C6C6C7]">
-                  <li className="flex items-center gap-3"><span className="w-4 h-px bg-[#FAE500]"></span>DTG or heat-press fit</li>
-                  <li className="flex items-center gap-3"><span className="w-4 h-px bg-[#FAE500]"></span>Color-matched finish</li>
-                  <li className="flex items-center gap-3"><span className="w-4 h-px bg-[#FAE500]"></span>Apparel, banners & more</li>
-                </ul>
-              </div>
-            </article>
-
-            <article className="relative min-h-[360px] sm:min-h-[420px] md:min-h-[520px] overflow-hidden border border-white/10 bg-[#00142D] group">
-              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwxQmKQkpuW3pwVy_9s78kqDj6FEPlEpWSK3YZLCAtjyM3valHV1e3hZd7Re_Khb87i1q-tVVIeCzY9ukLp2XeJ9AEKJXeuJdXPgJ-jXPDkSdWA-kDKPe8NCmDi1vIWXft3Rqp1t9sORIgQLYLQ95Ht8TSJbw6PIcs0xhCPdnVzaxh5NGxKVtcOIn8tmcO7Gp4INoAOccF_3mXeR3UglR1s1tJlbQUJBdENwXteF17vNzJKPoV1De2a0F4RsLpYtSkgBiJOUoyZ4I" alt="" className="absolute inset-0 w-full h-full object-cover opacity-55 grayscale-[15%] group-hover:opacity-70 transition-opacity duration-700 motion-reduce:transition-none" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#000d1e] via-[#000d1e]/45 to-transparent"></div>
-              <div className="absolute top-5 left-5 sm:top-6 sm:left-6">
-                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#FAE500] border border-[#FAE500]/40 bg-[#000d1e]/60 px-3 py-1.5">03 / Sample to bulk</span>
-              </div>
-              <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 md:p-7">
-                <p className="font-headline text-[4.5rem] sm:text-[5.5rem] md:text-[6.5rem] font-black leading-[0.8] text-white/10 -mb-2 sm:-mb-3 select-none" aria-hidden="true">03</p>
-                <h3 className="font-headline text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-white mb-2">Ready to Move</h3>
-                <p className="font-body text-sm text-[#C6C6C7] leading-relaxed mb-4">From a single sample to a full run â€” checked, packed, and ready for pickup or delivery across Addis.</p>
-                <ul className="space-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#C6C6C7]">
-                  <li className="flex items-center gap-3"><span className="w-4 h-px bg-[#FAE500]"></span>Sample to full run</li>
-                  <li className="flex items-center gap-3"><span className="w-4 h-px bg-[#FAE500]"></span>Checked and packed</li>
-                  <li className="flex items-center gap-3"><span className="w-4 h-px bg-[#FAE500]"></span>Pickup or delivery in Addis</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-
-          <div className="mt-4 md:mt-5 border border-white/10 bg-[#000d1e]/60 px-5 sm:px-8 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-3">
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#C6C6C7]">DTG & heat-press · Consistent color · Fast turnaround</p>
-            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#FAE500]">Printed in Addis</span>
           </div>
         </Reveal>
 

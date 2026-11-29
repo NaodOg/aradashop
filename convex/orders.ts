@@ -88,17 +88,29 @@ export const listAll = query({
   },
 });
 
+export const generateB2BUploadUrl = mutation({
+  args: {},
+  handler: async (ctx) => {
+    return await ctx.storage.generateUploadUrl();
+  },
+});
+
 export const createB2BRequest = mutation({
   args: {
     company: v.optional(v.string()),
     name: v.optional(v.string()),
     phone: v.optional(v.string()),
+    email: v.optional(v.string()),
+    deadline: v.optional(v.string()),
+    requirements: v.optional(v.string()),
+    artworkStorageId: v.optional(v.id("_storage")),
+    artworkName: v.optional(v.string()),
     items: v.array(
       v.object({
         productId: v.string(),
         productName: v.string(),
         kind: v.string(),
-        color: v.string(),
+        color: v.optional(v.string()),
         sizeBreakdown: v.optional(v.array(v.object({ size: v.string(), quantity: v.number() }))),
         size: v.optional(v.string()),
         quantity: v.number(),
@@ -113,6 +125,11 @@ export const createB2BRequest = mutation({
       company: args.company || undefined,
       name: args.name || undefined,
       phone: args.phone || undefined,
+      email: args.email || undefined,
+      deadline: args.deadline || undefined,
+      requirements: args.requirements || undefined,
+      artworkStorageId: args.artworkStorageId || undefined,
+      artworkName: args.artworkName || undefined,
       status: "new",
       createdAt: Date.now(),
       items: args.items,
@@ -126,14 +143,19 @@ export const listB2BRequests = query({
   handler: async (ctx, args) => {
     requireAdmin(args.adminKey);
     const reqs = await ctx.db.query("b2bRequests").withIndex("by_createdAt").order("desc").collect();
-    return reqs.map((r) => ({
+    return Promise.all(reqs.map(async (r) => ({
       id: r._id,
       company: r.company || "",
       name: r.name || "",
       phone: r.phone || "",
+      email: r.email || "",
+      deadline: r.deadline || "",
+      requirements: r.requirements || "",
+      artworkUrl: r.artworkStorageId ? await ctx.storage.getUrl(r.artworkStorageId) : null,
+      artworkName: r.artworkName || "",
       status: r.status,
       created_at: new Date(r.createdAt).toISOString(),
       items: r.items,
-    }));
+    })));
   },
 });
