@@ -149,20 +149,20 @@ export default function Services() {
     <div className="min-h-screen bg-[#001b3d] text-[#e2e2e2] font-body pt-28 pb-20 page-fade selection:bg-[#FAE500] selection:text-[#001B3D]">
       <section className="relative overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-          <img src="/company.jpg" alt="" className="w-full h-full object-cover object-center opacity-30" />
+          <img src="/company.jpg" alt="" className="w-full h-full object-cover object-center opacity-30 hero-bg-settle" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#001B3D] via-[#001B3D]/92 to-[#001B3D]/70"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-[#001b3d] via-transparent to-[#001b3d]/30"></div>
         </div>
         <div className="max-w-[1200px] mx-auto px-6 md:px-10 py-16 md:py-24 relative">
-          <nav className="font-mono text-xs text-[#8e9099] tracking-wide mb-8"><Link to="/" className="text-[#FAE500] hover:text-white transition-colors">Home</Link><span className="mx-2">/</span><span className="text-[#C6C6C7]">Services</span></nav>
+          <nav className="font-mono text-xs text-[#8e9099] tracking-wide mb-8 hero-enter" style={{ animationDelay: '60ms' }}><Link to="/" className="text-[#FAE500] hover:text-white transition-colors">Home</Link><span className="mx-2">/</span><span className="text-[#C6C6C7]">Services</span></nav>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-7">
-              <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-[#FAE500] mb-4 block">Production Capabilities</span>
-              <h1 className="font-headline text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[0.9] text-white mb-6">Services Built<br /><span className="text-transparent text-outline-yellow">For Brands.</span></h1>
-              <p className="font-body text-sm md:text-base text-[#C6C6C7] leading-relaxed max-w-2xl">From corporate merchandise to event branding, Arada produces branded materials with precision, consistency, and care. We work with businesses, teams, and organizations in Addis Ababa to turn ideas into tangible, professional products.</p>
+              <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-[#FAE500] mb-4 block hero-enter" style={{ animationDelay: '120ms' }}>Production Capabilities</span>
+              <h1 className="font-headline text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[0.9] text-white mb-6 hero-enter" style={{ animationDelay: '200ms' }}>Services Built<br /><span className="text-transparent text-outline-yellow">For Brands.</span></h1>
+              <p className="font-body text-sm md:text-base text-[#C6C6C7] leading-relaxed max-w-2xl hero-enter" style={{ animationDelay: '300ms' }}>From corporate merchandise to event branding, Arada produces branded materials with precision, consistency, and care. We work with businesses, teams, and organizations in Addis Ababa to turn ideas into tangible, professional products.</p>
             </div>
-            <div className="lg:col-span-5">
-              <div className="border border-[#FAE500]/20 bg-[#FAE500]/[0.04] p-6 md:p-8">
+            <div className="lg:col-span-5 hero-enter" style={{ animationDelay: '380ms' }}>
+              <div className="border border-[#FAE500]/20 bg-[#FAE500]/[0.04] p-6 md:p-8 backdrop-blur-sm">
                 <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#FAE500] mb-3">Need a quote?</p>
                 <p className="font-headline text-2xl font-black uppercase tracking-tighter text-white mb-3">Tell us what you need produced.</p>
                 <p className="font-body text-sm text-[#C6C6C7] leading-relaxed mb-6">Share your product, quantity, deadline, and artwork. We'll review it and get back with a clear quotation.</p>
@@ -176,11 +176,11 @@ export default function Services() {
         <Reveal className="mb-10 md:mb-14"><span className="font-mono text-[10px] uppercase tracking-[0.35em] text-[#FAE500] mb-3 block">What We Produce</span><h2 className="font-headline text-3xl md:text-5xl font-black uppercase tracking-tighter text-white">Service Details</h2></Reveal>
         <div className="space-y-6 md:space-y-8">
           {services.map((s, i) => (
-            <Reveal key={s.id} delay={i * 100} className="border border-white/10 bg-[#000d1e]/45 premium-card overflow-hidden">
+            <Reveal key={s.id} delay={i * 120} className="border border-white/10 bg-[#000d1e]/45 premium-card overflow-hidden reveal-slow">
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-white/10 bg-gradient-to-br from-white/[0.03] to-transparent flex flex-col">
-                  <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10">
-                    <img src={s.image} alt={s.imageAlt} loading="lazy" className="w-full h-full object-cover opacity-85 hover:opacity-100 hover:scale-[1.03] transition-all duration-700" />
+                  <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 group/img">
+                    <img src={s.image} alt={s.imageAlt} loading="lazy" className="w-full h-full object-cover opacity-85 group-hover/img:opacity-100 group-hover/img:scale-[1.04] transition-all duration-[1200ms] ease-[var(--ease-premium)]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#000d1e]/70 via-transparent to-transparent"></div>
                     <div className="absolute top-4 left-4 w-11 h-11 border border-[#FAE500]/45 bg-[#001B3D]/60 backdrop-blur-sm flex items-center justify-center"><span className="material-symbols-outlined text-[#FAE500]">{s.icon}</span></div>
                     <span className="absolute top-4 right-4 font-mono text-[10px] text-white/70 uppercase tracking-[0.3em] bg-[#001B3D]/60 px-2 py-1 border border-white/10">{s.num}</span>
@@ -211,7 +211,7 @@ export default function Services() {
           <Reveal className="mb-10 md:mb-14"><span className="font-mono text-[10px] uppercase tracking-[0.35em] text-[#FAE500] mb-3 block">How It Works</span><h2 className="font-headline text-3xl md:text-5xl font-black uppercase tracking-tighter text-white">Production Process</h2></Reveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {process.map((p, i) => (
-              <Reveal key={p.step} delay={i * 90} className="border border-white/10 bg-[#00142D]/40 p-6 premium-card">
+              <Reveal key={p.step} delay={i * 110} className="border border-white/10 bg-[#00142D]/40 p-6 premium-card">
                 <p className="font-mono text-[10px] text-[#FAE500] uppercase tracking-[0.3em] mb-3">{p.step}</p>
                 <h3 className="font-headline text-xl font-black uppercase tracking-tighter text-white mb-2">{p.title}</h3>
                 <p className="font-body text-sm text-[#C6C6C7] leading-relaxed">{p.text}</p>

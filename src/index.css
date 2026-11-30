@@ -151,11 +151,19 @@ body {
 }
 
 .page-fade {
-    animation: page-fade 500ms var(--ease-premium);
+    animation: page-fade 700ms var(--ease-premium);
 }
 @keyframes page-fade {
-    from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+    from { opacity: 0; transform: translateY(12px); filter: blur(6px); }
     to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.hero-bg-settle {
+    transform: scale(1.05);
+    animation: hero-bg-settle 2.2s var(--ease-premium) forwards;
+}
+@keyframes hero-bg-settle {
+    to { transform: scale(1); }
 }
 
 .img-reveal {
