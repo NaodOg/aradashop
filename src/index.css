@@ -81,18 +81,18 @@ body {
 }
 @media (max-width: 767px) {
     .reveal {
-        transform: translateY(24px) scale(0.985);
-        filter: none;
-        transition: opacity 900ms var(--ease-premium), transform 900ms var(--ease-premium);
-        will-change: opacity, transform;
+        transform: translateY(28px) scale(0.98);
+        filter: blur(6px);
+        transition: opacity 950ms var(--ease-premium), transform 950ms var(--ease-premium), filter 950ms var(--ease-premium);
+        will-change: opacity, transform, filter;
     }
     .reveal.reveal-slow {
-        transform: translateY(28px) scale(0.985);
-        filter: none;
-        transition-duration: 1050ms;
+        transform: translateY(32px) scale(0.975);
+        filter: blur(7px);
+        transition-duration: 1150ms;
     }
     .reveal.is-visible {
-        filter: none;
+        filter: blur(0);
     }
 }
 
