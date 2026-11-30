@@ -58,6 +58,8 @@ const services = [
     id: 'corporate-merchandise', icon: 'inventory_2', num: '01', title: 'Corporate Merchandise',
     lead: 'Branded items your team and clients actually use - consistent, quality, on time.',
     detail: 'We produce corporate merchandise packages that carry your brand beyond the office. From onboarding kits to campaign giveaways and client gifts, every item is selected, branded, and finished to feel intentional.',
+    image: 'https://images.pexels.com/photos/25809234/pexels-photo-25809234.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    imageAlt: 'Branded corporate merchandise and promotional items displayed on a table',
     items: ['Branded gift sets', 'Onboarding kits', 'Event giveaways', 'Client appreciation packs', 'Campaign merchandise'],
     bestFor: ['Companies & startups', 'NGOs & institutions', 'Product launches', 'Conferences & events'],
     options: ['Logo placement guidance', 'Color-matched branding', 'Bulk packaging', 'Mixed item packages'],
@@ -68,6 +70,8 @@ const services = [
     id: 'custom-apparel', icon: 'checkroom', num: '02', title: 'Custom Apparel & Uniforms',
     lead: 'T-shirts, hoodies, polos, and staff uniforms printed with your identity.',
     detail: 'From team uniforms to event apparel and branded hoodies, we handle apparel production with attention to fit, print clarity, and durability. We help you choose the right garment and print approach for the use case.',
+    image: 'https://images.pexels.com/photos/33650433/pexels-photo-33650433.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    imageAlt: 'Screen printing custom apparel in a production workshop',
     items: ['T-shirts', 'Hoodies & sweatshirts', 'Polos', 'Staff uniforms', 'Event/team apparel'],
     bestFor: ['Staff uniforms', 'Events & activations', 'Schools & teams', 'Brand drops'],
     options: ['DTG and heat-press printing', 'Size runs S-XXL', 'Front/back/sleeve placement', 'Sample/approval before full run'],
@@ -78,6 +82,8 @@ const services = [
     id: 'promo-products', icon: 'shopping_bag', num: '03', title: 'Tote Bags & Promo Products',
     lead: 'Totes, mugs, pens, notebooks, and promotional items for campaigns and events.',
     detail: 'Promotional products work when they are useful and well branded. We produce tote bags and selected promo items that people keep, giving your brand repeated visibility at events, shops, and daily routines.',
+    image: 'https://images.pexels.com/photos/1214212/pexels-photo-1214212.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    imageAlt: 'Canvas tote bag used as a branded promotional product',
     items: ['Tote bags', 'Mugs & drinkware', 'Pens & notebooks', 'Branded accessories', 'Campaign promo items'],
     bestFor: ['Retail & pop-ups', 'Corporate campaigns', 'Community events', 'Brand awareness'],
     options: ['Single or multi-item orders', 'Custom branding placement', 'Bulk quantities', 'On-request product sourcing'],
@@ -88,6 +94,8 @@ const services = [
     id: 'banners-packaging', icon: 'campaign', num: '04', title: 'Banners, Stickers & Packaging',
     lead: 'Signage, event backdrops, stickers, labels, and packaging that get noticed.',
     detail: 'Your brand needs to show up clearly in physical spaces. We produce large-format prints and finishing materials that make events, shops, and packages look professional and ready for customers.',
+    image: 'https://images.pexels.com/photos/40241484/pexels-photo-40241484.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    imageAlt: 'Large format prints being produced on a printing machine',
     items: ['Banners & backdrops', 'Roll-ups & signage', 'Stickers & labels', 'Branded packaging', 'Event branding materials'],
     bestFor: ['Events & exhibitions', 'Shop signage', 'Product packaging', 'Launches & activations'],
     options: ['Custom sizes', 'Indoor/outdoor use guidance', 'Label/sticker runs', 'Packaging branding'],
@@ -170,14 +178,21 @@ export default function Services() {
           {services.map((s, i) => (
             <Reveal key={s.id} delay={i * 100} className="border border-white/10 bg-[#000d1e]/45 premium-card overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12">
-                <div className="lg:col-span-5 p-7 md:p-10 border-b lg:border-b-0 lg:border-r border-white/10 bg-gradient-to-br from-white/[0.03] to-transparent">
-                  <div className="flex items-start justify-between mb-6"><div className="w-12 h-12 border border-[#FAE500]/35 flex items-center justify-center"><span className="material-symbols-outlined text-[#FAE500]">{s.icon}</span></div><span className="font-mono text-[10px] text-white/25 uppercase tracking-[0.3em]">{s.num}</span></div>
-                  <h3 className="font-headline text-2xl md:text-4xl font-black uppercase tracking-tighter text-white mb-3 leading-[0.95]">{s.title}</h3>
-                  <p className="font-body text-sm md:text-base text-[#FAE500]/90 leading-relaxed mb-4">{s.lead}</p>
-                  <p className="font-body text-sm text-[#C6C6C7] leading-relaxed mb-6">{s.detail}</p>
-                  <button type="button" onClick={() => openProject(projects[s.projectIndexes[0]])} className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#FAE500] border border-[#FAE500]/30 px-4 py-3 hover:bg-[#FAE500]/10 transition-colors">
-                    <span className="material-symbols-outlined text-[16px]">visibility</span>View Projects
-                  </button>
+                <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-white/10 bg-gradient-to-br from-white/[0.03] to-transparent flex flex-col">
+                  <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10">
+                    <img src={s.image} alt={s.imageAlt} loading="lazy" className="w-full h-full object-cover opacity-85 hover:opacity-100 hover:scale-[1.03] transition-all duration-700" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#000d1e]/70 via-transparent to-transparent"></div>
+                    <div className="absolute top-4 left-4 w-11 h-11 border border-[#FAE500]/45 bg-[#001B3D]/60 backdrop-blur-sm flex items-center justify-center"><span className="material-symbols-outlined text-[#FAE500]">{s.icon}</span></div>
+                    <span className="absolute top-4 right-4 font-mono text-[10px] text-white/70 uppercase tracking-[0.3em] bg-[#001B3D]/60 px-2 py-1 border border-white/10">{s.num}</span>
+                  </div>
+                  <div className="p-7 md:p-10 flex flex-col flex-1">
+                    <h3 className="font-headline text-2xl md:text-4xl font-black uppercase tracking-tighter text-white mb-3 leading-[0.95]">{s.title}</h3>
+                    <p className="font-body text-sm md:text-base text-[#FAE500]/90 leading-relaxed mb-4">{s.lead}</p>
+                    <p className="font-body text-sm text-[#C6C6C7] leading-relaxed mb-6">{s.detail}</p>
+                    <button type="button" onClick={() => openProject(projects[s.projectIndexes[0]])} className="mt-auto inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#FAE500] border border-[#FAE500]/30 px-4 py-3 hover:bg-[#FAE500]/10 transition-colors w-fit">
+                      <span className="material-symbols-outlined text-[16px]">visibility</span>View Projects
+                    </button>
+                  </div>
                 </div>
                 <div className="lg:col-span-7 p-7 md:p-10 grid grid-cols-1 sm:grid-cols-2 gap-8">
                   <div><p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8e9099] mb-3">Typical Items</p><ul className="space-y-2">{s.items.map((it) => <li key={it} className="font-body text-sm text-[#C6C6C7] flex gap-2"><span className="text-[#FAE500] mt-[2px]">•</span><span>{it}</span></li>)}</ul></div>
