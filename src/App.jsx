@@ -7,6 +7,7 @@ import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import B2B from './pages/B2B';
 import About from './pages/About';
+import Services from './pages/Services';
 import OwnerDashboard from './pages/OwnerDashboard';
 import Navbar from './components/Navbar';
 
@@ -19,6 +20,7 @@ function App() {
       <Routes>
         <Route path="/" element={<VFinal />} />
         <Route path="/products" element={<Products />} />
+        <Route path="/services" element={<Services />} />
         <Route path="/b2b" element={<B2B />} />
         <Route path="/about" element={<About />} />
         <Route path="/product/:id" element={<ProductDetail />} />

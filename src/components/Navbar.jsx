@@ -17,7 +17,7 @@ export default function Navbar() {
         </Link>
         <div className="hidden lg:flex gap-6 xl:gap-8 items-center h-full">
           <a className={`font-headline font-bold tracking-tighter uppercase transition-colors ${location.pathname === '/' && !location.hash ? 'text-[#FAE500] border-b-2 border-[#FAE500] pb-1' : 'text-[#C6C6C7] hover:text-[#FAE500]'}`} href="/">Home</a>
-          <a className="font-headline font-bold tracking-tighter uppercase text-[#C6C6C7] hover:text-[#FAE500] transition-colors" href="/#services">Services</a>
+          <Link to="/services" className={`font-headline font-bold tracking-tighter uppercase transition-colors ${location.pathname === '/services' ? 'text-[#FAE500] border-b-2 border-[#FAE500] pb-1' : 'text-[#C6C6C7] hover:text-[#FAE500]'}`}>Services</Link>
           <a className="font-headline font-bold tracking-tighter uppercase text-[#C6C6C7] hover:text-[#FAE500] transition-colors" href="/#portfolio">Portfolio</a>
           <Link to="/products" className={`font-headline font-bold tracking-tighter uppercase transition-colors ${location.pathname === '/products' ? 'text-[#FAE500] border-b-2 border-[#FAE500] pb-1' : 'text-[#C6C6C7] hover:text-[#FAE500]'}`}>Arada Collection</Link>
           <Link to="/about" className={`font-headline font-bold tracking-tighter uppercase transition-colors ${location.pathname === '/about' ? 'text-[#FAE500] border-b-2 border-[#FAE500] pb-1' : 'text-[#C6C6C7] hover:text-[#FAE500]'}`}>About</Link>
@@ -39,7 +39,7 @@ export default function Navbar() {
       <div className={`fixed inset-0 bg-[#001B3D]/95 backdrop-blur-xl z-[45] transition-all duration-500 ease-[var(--ease-premium)] flex flex-col justify-center items-center overflow-y-auto py-24 motion-reduce:transition-none ${menuOpen ? 'translate-y-0 opacity-100' : '-translate-y-4 opacity-0 pointer-events-none'} lg:hidden`}>
         <div className="flex flex-col gap-6 sm:gap-8 text-center px-6">
           <a className="font-headline font-bold text-2xl uppercase text-white hover:text-[#FAE500] transition-colors" href="/" onClick={closeMenu}>Home</a>
-          <a className="font-headline font-bold text-2xl uppercase text-white hover:text-[#FAE500] transition-colors" href="/#services" onClick={closeMenu}>Services</a>
+          <Link to="/services" className="font-headline font-bold text-2xl uppercase text-white hover:text-[#FAE500] transition-colors" onClick={closeMenu}>Services</Link>
           <a className="font-headline font-bold text-2xl uppercase text-white hover:text-[#FAE500] transition-colors" href="/#portfolio" onClick={closeMenu}>Portfolio</a>
           <Link to="/products" className="font-headline font-bold text-2xl uppercase text-white hover:text-[#FAE500] transition-colors" onClick={closeMenu}>Arada Collection</Link>
           <Link to="/b2b" className="font-headline font-bold text-2xl uppercase text-[#001B3D] bg-[#FAE500] px-6 py-3 hover:bg-white transition-colors" onClick={closeMenu}>Get a Quote</Link>
