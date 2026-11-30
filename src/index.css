@@ -59,15 +59,41 @@ body {
 
 .reveal {
     opacity: 0;
-    transform: translateY(28px) scale(0.985);
-    filter: blur(6px);
-    transition: opacity 800ms var(--ease-premium), transform 800ms var(--ease-premium), filter 800ms var(--ease-premium);
+    transform: translateY(40px) scale(0.97);
+    filter: blur(10px);
+    transition: opacity 1100ms var(--ease-premium), transform 1100ms var(--ease-premium), filter 1100ms var(--ease-premium);
     will-change: opacity, transform, filter;
 }
 .reveal.is-visible {
     opacity: 1;
     transform: translateY(0) scale(1);
     filter: blur(0);
+}
+.reveal.reveal-slow {
+    transform: translateY(56px) scale(0.96);
+    filter: blur(12px);
+    transition-duration: 1400ms;
+}
+.reveal.reveal-slow.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+@media (max-width: 767px) {
+    .reveal {
+        transform: translateY(24px) scale(0.985);
+        filter: none;
+        transition: opacity 900ms var(--ease-premium), transform 900ms var(--ease-premium);
+        will-change: opacity, transform;
+    }
+    .reveal.reveal-slow {
+        transform: translateY(28px) scale(0.985);
+        filter: none;
+        transition-duration: 1050ms;
+    }
+    .reveal.is-visible {
+        filter: none;
+    }
 }
 
 .hero-enter {
