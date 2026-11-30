@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 
 function Reveal({ as: Tag = 'div', className = '', children, delay = 0, ...props }) {
@@ -195,10 +195,10 @@ export default function Services() {
                   </div>
                 </div>
                 <div className="lg:col-span-7 p-7 md:p-10 grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  <div><p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8e9099] mb-3">Typical Items</p><ul className="space-y-2">{s.items.map((it) => <li key={it} className="font-body text-sm text-[#C6C6C7] flex gap-2"><span className="text-[#FAE500] mt-[2px]">•</span><span>{it}</span></li>)}</ul></div>
-                  <div><p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8e9099] mb-3">Best For</p><ul className="space-y-2">{s.bestFor.map((it) => <li key={it} className="font-body text-sm text-[#C6C6C7] flex gap-2"><span className="text-[#FAE500] mt-[2px]">•</span><span>{it}</span></li>)}</ul></div>
-                  <div><p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8e9099] mb-3">Options</p><ul className="space-y-2">{s.options.map((it) => <li key={it} className="font-body text-sm text-[#C6C6C7] flex gap-2"><span className="text-[#FAE500] mt-[2px]">•</span><span>{it}</span></li>)}</ul></div>
-                  <div><p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8e9099] mb-3">To Quote</p><ul className="space-y-2">{s.quoteNeeds.map((it) => <li key={it} className="font-body text-sm text-[#C6C6C7] flex gap-2"><span className="text-[#FAE500] mt-[2px]">•</span><span>{it}</span></li>)}</ul></div>
+                  <div><p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8e9099] mb-3">Typical Items</p><ul className="space-y-2">{s.items.map((it) => <li key={it} className="font-body text-sm text-[#C6C6C7] flex gap-2"><span className="text-[#FAE500] mt-[2px]">-</span><span>{it}</span></li>)}</ul></div>
+                  <div><p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8e9099] mb-3">Best For</p><ul className="space-y-2">{s.bestFor.map((it) => <li key={it} className="font-body text-sm text-[#C6C6C7] flex gap-2"><span className="text-[#FAE500] mt-[2px]">-</span><span>{it}</span></li>)}</ul></div>
+                  <div><p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8e9099] mb-3">Options</p><ul className="space-y-2">{s.options.map((it) => <li key={it} className="font-body text-sm text-[#C6C6C7] flex gap-2"><span className="text-[#FAE500] mt-[2px]">-</span><span>{it}</span></li>)}</ul></div>
+                  <div><p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8e9099] mb-3">To Quote</p><ul className="space-y-2">{s.quoteNeeds.map((it) => <li key={it} className="font-body text-sm text-[#C6C6C7] flex gap-2"><span className="text-[#FAE500] mt-[2px]">-</span><span>{it}</span></li>)}</ul></div>
                 </div>
               </div>
             </Reveal>

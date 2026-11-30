@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation } from 'convex/react';
 import { api } from '../../convex/_generated/api';
@@ -16,7 +16,7 @@ const PRODUCTS = [
   { id: 'apparel', name: 'Custom Apparel & Uniforms', desc: 'T-shirts, hoodies, polos, and staff uniforms with your logo and colors.', min: 10, unit: 'pcs', kind: 'Apparel', sizes: ['S', 'M', 'L', 'XL', 'XXL'], sizeBased: true, colorBased: true, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBRgSRpv3nZGbwOkc8-N0_AA4fsAVIZsb4beRmXSUHQZxm2uNDlXIRGWUkWcgaf8tFXYD3rwSL1Z1YKaNWL0QCI7SY3cj_DkHS3Ol9oX7ndF-vxwPj9Pij-F43lqjAE_jhRuoS-lJ4CtDCo9mPgN5UULz6he5Gjj9kjhrjoZETwUv4mKN3wI8YvBVhKC5pCZ-EjH1R1AxWVA9t8qswsHlhsSAxMY_kB7CLBWaJ4GTUE0nIx6t63_y7iK8mS9poK5zXHf58IHVGEofY' },
   { id: 'promo', name: 'Promotional Products', desc: 'Mugs, pens, notebooks, and promo items for campaigns and giveaways (on request).', min: 20, unit: 'pcs', kind: 'Promo', sizes: ['Standard', 'Custom'], sizeBased: false, colorBased: false, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDXiruRApy-kp3NYkTsxIarJ2QMvty_4m6jvUyb7NzoyJ7l7us_r2rsR_6e_VtSJ7PFyUBoZFhWGOHlrRdsyEsi066N2CtFW9tYNYH2XAlmvrXpSVQfBKdzLAcm_q765lxRbJd0tJkkDtf4Fier7EN6NZV4jBLYJE0RWh-FJo9NFqb5-KgrbedQt11IUW_pC11DogvE04qzKutKQQVDO-lo-41xrPm_4zEM53apwUJLXq6t1lJWOlMb6XSNmQ1GiLjnFoS9jOpSD6s' },
   { id: 'totes', name: 'Custom Tote Bags', desc: 'Durable branded totes for shops, events, and corporate gifts.', min: 30, unit: 'pcs', kind: 'Merch', sizes: ['One Size'], sizeBased: true, colorBased: true, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBqo2lg4dIkWdGWCAZoa1ZVjXJ5QEKsjvR6fstdRPSLBccDbziTg94TWmmJ74HwKD6JOd-Zqv9VbSp1MgyRReB9Vi9Fp1NxlrVrfAcqVRPkkQEbIjc8w0RWdSLjpQXuYLbDlgN2g2KuTF3TP1Q2DHpdd2pYidkuI50dvTG67euIZiDPM8sAn3AK166CPbv-CC5lc-DoocRhc2HS-oHmE2v-U2gLrXkDM0BNQxqzEOdByxjn1bpiex4xeupqQN31gQoPFiGnGZYK6bM' },
-  { id: 'banners', name: 'Banners & Signage', desc: 'Event backdrops, roll-ups, shop signage, and large-format branding.', min: 1, unit: 'sets', kind: 'Signage', sizes: ['1m × 2m', '2m × 3m', '3m × 4m', 'Custom'], sizeBased: false, colorBased: false, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAIxgT1FMtN6gkr41jQ-StFkYrp11MinhBh4xpqw1MJ5cNQvieX3aTE2UgSfkcpuBCBCjLLinJ2A8SyY4HGgDGQge2lJnI2hdEVkA9FY-UIMEboMC771PlehQS50-71TbzK-SFFj7SdDEOKO0Ix3eMse4XyckGhivVvt94Pb3mjIGjx3kPdjiHx8ta3guE1zJXB0JgOvexuPqCwk82xpVow_l3W7hVgd3sZtgglSpyFskSjgkGOunH4ypwGp3P5wj3s-Kd7_5OjHe4' },
+  { id: 'banners', name: 'Banners & Signage', desc: 'Event backdrops, roll-ups, shop signage, and large-format branding.', min: 1, unit: 'sets', kind: 'Signage', sizes: ['1m x 2m', '2m x 3m', '3m x 4m', 'Custom'], sizeBased: false, colorBased: false, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAIxgT1FMtN6gkr41jQ-StFkYrp11MinhBh4xpqw1MJ5cNQvieX3aTE2UgSfkcpuBCBCjLLinJ2A8SyY4HGgDGQge2lJnI2hdEVkA9FY-UIMEboMC771PlehQS50-71TbzK-SFFj7SdDEOKO0Ix3eMse4XyckGhivVvt94Pb3mjIGjx3kPdjiHx8ta3guE1zJXB0JgOvexuPqCwk82xpVow_l3W7hVgd3sZtgglSpyFskSjgkGOunH4ypwGp3P5wj3s-Kd7_5OjHe4' },
   { id: 'stickers', name: 'Stickers & Packaging', desc: 'Stickers, labels, and branded packaging to complete your product presentation (on request).', min: 50, unit: 'pcs', kind: 'Packaging', sizes: ['Small', 'Medium', 'Large', 'Custom'], sizeBased: false, colorBased: false, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAZcPFgQLHmHWJk0C7BHSfba8b3fjPNMk-LFbgFqmGfdbPMQcJuHxknNowtVzPuQ4_XBynVI0lZNlbYWbPyFbtdX4HWgBj4xLetR89YBxU3KAfx6Qzt0DQ2AzsbbTyWtk5TicxdmKlCYyVS3JS1avMYhR0ASbwU8T54gnou1ZkBvxOp2CTkTJHRGir-1rKHWGJcFBQMxj_KXAHUNuMHVKPx0qoy1i8B0_YdhcQKERwHqcTs6pfpvgE0z-DZ0pv0npoEzjXD0WPDZLw' },
 ];
 
@@ -139,14 +139,14 @@ export default function B2B() {
               Request a<br /><span className="text-transparent text-outline-yellow">Quotation.</span>
             </h1>
             <p className="text-sm md:text-base text-[#C6C6C7] leading-relaxed max-w-xl">
-              Tell us what you need — corporate merchandise, branded apparel, banners, or promo items. Select products, quantities, and upload your artwork. We’ll review and get back to you with pricing and timeline.
+              Tell us what you need  -  corporate merchandise, branded apparel, banners, or promo items. Select products, quantities, and upload your artwork. We'll review and get back to you with pricing and timeline.
             </p>
           </div>
           <div className="lg:col-span-5 border border-white/10 bg-[#000d1e]/60 p-6 sm:p-7 flex flex-col justify-center gap-4">
             {[
               { n: '01', t: 'Select products & quantities' },
               { n: '02', t: 'Add requirements and artwork' },
-              { n: '03', t: 'Submit — we respond with a quote' },
+              { n: '03', t: 'Submit  -  we respond with a quote' },
             ].map((s) => (
               <div key={s.n} className="flex items-center gap-4 border border-white/10 bg-[#00142D]/50 px-4 py-4">
                 <span className="font-mono text-[10px] text-[#FAE500] tracking-[0.3em]">{s.n}</span>
@@ -227,7 +227,7 @@ export default function B2B() {
                         <div>
                           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8e9099] mb-2">Quantity <span className="text-[#FAE500]/80">(min {p.min})</span></p>
                           <div className="flex items-center border border-white/15 w-fit bg-[#001b3d]/60">
-                            <button type="button" onClick={() => update(p.id, { qty: Math.max(p.min, (Number(it.qty) || p.min) - 1) })} className="h-10 w-10 text-white hover:text-[#FAE500] transition-colors">−</button>
+                            <button type="button" onClick={() => update(p.id, { qty: Math.max(p.min, (Number(it.qty) || p.min) - 1) })} className="h-10 w-10 text-white hover:text-[#FAE500] transition-colors">-</button>
                             <input type="number" min={p.min} value={it.qty} onChange={(e) => update(p.id, { qty: Math.max(p.min, parseInt(e.target.value, 10) || p.min) })} className="h-10 w-14 bg-transparent border-x border-white/15 text-center font-mono text-sm text-white outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
                             <button type="button" onClick={() => update(p.id, { qty: (Number(it.qty) || p.min) + 1 })} className="h-10 w-10 text-white hover:text-[#FAE500] transition-colors">+</button>
                             <span className="px-3 font-mono text-[10px] uppercase tracking-widest text-[#8e9099] border-l border-white/15 h-10 flex items-center">{p.unit}</span>
@@ -360,13 +360,13 @@ export default function B2B() {
                   {saveError && <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-red-400">{saveError}</p>}
                   <button type="button" onClick={handlePrepare} disabled={selected.length === 0 || hasMinIssue || saving}
                     className="w-full bg-[#FAE500] text-[#001B3D] font-headline font-black uppercase tracking-[0.2em] px-6 py-3.5 text-[11px] hover:bg-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-[#FAE500]">
-                    {saving ? 'Submitting…' : 'Submit Quotation Request'}
+                    {saving ? 'Submitting...' : 'Submit Quotation Request'}
                   </button>
                   {hasMinIssue && <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#FAE500]/80">Meet minimum quantities for selected items.</p>}
                   {submitted && selected.length > 0 && !hasMinIssue && (
                     <div className="border border-[#FAE500]/30 bg-[#FAE500]/5 p-4">
                       <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#FAE500] mb-1.5">Quotation request sent</p>
-                      <p className="font-body text-sm text-[#C6C6C7] leading-relaxed">We received your request and will review your products, quantities, and requirements. We’ll get back to you with pricing and timeline.</p>
+                      <p className="font-body text-sm text-[#C6C6C7] leading-relaxed">We received your request and will review your products, quantities, and requirements. We'll get back to you with pricing and timeline.</p>
                     </div>
                   )}
                 </div>

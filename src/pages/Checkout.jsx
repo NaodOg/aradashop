@@ -83,7 +83,7 @@ export default function Checkout() {
         </nav>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-white/10 pb-6 mb-8 mt-3">
           <h1 className="font-headline text-3xl md:text-4xl font-black uppercase tracking-tighter text-white">Checkout</h1>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8e9099]">{count} item{count > 1 ? 's' : ''} � {subtotal.toFixed(2)} ETB</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8e9099]">{count} item{count > 1 ? 's' : ''} - {subtotal.toFixed(2)} ETB</p>
         </div>
         <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-10 items-start">
           <div>
@@ -120,7 +120,7 @@ export default function Checkout() {
                   <div className="w-12 h-12 shrink-0 bg-[#00142D] border border-white/10 overflow-hidden"><img src={imageUrl(item)} alt={item.name} className="w-full h-full object-cover" /></div>
                   <div className="flex-1 min-w-0">
                     <p className="font-headline font-bold text-xs text-white line-clamp-1">{item.name}</p>
-                    <p className="font-mono text-[9px] uppercase tracking-widest text-[#8e9099]">{item.size === 'ONE' ? 'One Size' : item.size} � {item.quantity}</p>
+                    <p className="font-mono text-[9px] uppercase tracking-widest text-[#8e9099]">{item.size === 'ONE' ? 'One Size' : item.size} - {item.quantity}</p>
                   </div>
                   <span className="font-mono text-xs text-white whitespace-nowrap">{(Number(item.price) * item.quantity).toFixed(2)}</span>
                 </div>

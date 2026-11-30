@@ -8,11 +8,11 @@ const APPAREL_SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
 const ONE_SIZE = ['ONE'];
 
 const BLURBS = {
-  tshirt: 'Premium cotton tee from The Drop � designed, printed and finished in Addis Ababa.',
-  sweater: 'Brushed knit sweater from The Drop � designed, printed and finished in Addis Ababa.',
-  hoodie: 'Everyday hoodie from The Drop � designed, printed and finished in Addis Ababa.',
-  mug: 'Ceramic mug from The Drop � printed and finished in Addis Ababa.',
-  totebag: 'Canvas tote from The Drop � designed, printed and finished in Addis Ababa.',
+  tshirt: 'Premium cotton tee from The Drop - designed, printed and finished in Addis Ababa.',
+  sweater: 'Brushed knit sweater from The Drop - designed, printed and finished in Addis Ababa.',
+  hoodie: 'Everyday hoodie from The Drop - designed, printed and finished in Addis Ababa.',
+  mug: 'Ceramic mug from The Drop - printed and finished in Addis Ababa.',
+  totebag: 'Canvas tote from The Drop - designed, printed and finished in Addis Ababa.',
 };
 
 const CATEGORY_LABELS = {
@@ -41,7 +41,7 @@ export default function ProductDetail() {
 
   const isApparel = ['tshirt', 'sweater', 'hoodie'].includes(product.category);
   const sizeOptions = isApparel ? APPAREL_SIZES : ONE_SIZE;
-  const blurb = BLURBS[product.category] || 'Official Arada merchandise � designed, printed and finished in Addis Ababa.';
+  const blurb = BLURBS[product.category] || 'Official Arada merchandise - designed, printed and finished in Addis Ababa.';
 
   const setQtyForSize = (size, value) => {
     setSizeQty((prev) => ({ ...prev, [size]: Math.max(0, isNaN(value) ? 0 : value) }));
@@ -98,7 +98,7 @@ export default function ProductDetail() {
 
             <div className="mt-6">
               <button type="button" onClick={handleAddToCart} disabled={selectedCount === 0} className="h-[42px] px-8 bg-[#FAE500] text-[#001B3D] font-headline font-black text-[11px] uppercase tracking-[0.2em] hover:bg-white transition-colors disabled:opacity-40 disabled:hover:bg-[#FAE500]">
-                Add to Cart{selectedCount > 0 ? ` � ${selectedCount} item${selectedCount > 1 ? 's' : ''} � ${selectedTotal} ETB` : ''}
+                Add to Cart{selectedCount > 0 ? ` - ${selectedCount} item${selectedCount > 1 ? 's' : ''} - ${selectedTotal} ETB` : ''}
               </button>
               {feedback && (
                 <div className={`mt-3 max-w-md px-4 py-3 font-mono text-[11px] uppercase tracking-widest border ${feedback.type === 'success' ? 'text-[#FAE500] border-[#FAE500]/40 bg-[#FAE500]/5' : 'text-red-400 border-red-400/40 bg-red-400/5'}`}>

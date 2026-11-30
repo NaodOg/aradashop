@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 const faqs = [
   {
     q: 'Who are we?',
-    a: 'Arada is an Addis Ababa–based apparel and print production house. We create premium urban clothing, custom merch, and branded pieces for individuals, teams, and businesses — blending bold design with careful, consistent production.',
+    a: 'Arada is an Addis Ababa - based apparel and print production house. We create premium urban clothing, custom merch, and branded pieces for individuals, teams, and businesses  -  blending bold design with careful, consistent production.',
   },
   {
     q: 'What do we do?',
@@ -12,12 +12,12 @@ const faqs = [
   },
   {
     q: 'Why Arada?',
-    a: 'We focus on the details that matter — sharp prints, consistent color, durable results, and reliable turnaround. Rooted in Addis, we work closely with our clients to bring ideas to life with clarity, craft, and a distinctive street-to-brand edge.',
+    a: 'We focus on the details that matter  -  sharp prints, consistent color, durable results, and reliable turnaround. Rooted in Addis, we work closely with our clients to bring ideas to life with clarity, craft, and a distinctive street-to-brand edge.',
   },
 ];
 
 const process = [
-  { step: '01', title: 'Design', text: 'We refine your artwork and placement so it’s print-ready and true to the idea.' },
+  { step: '01', title: 'Design', text: "We refine your artwork and placement so it's print-ready and true to the idea." },
   { step: '02', title: 'Prepare', text: 'Materials, colors, and sizes are lined up for a consistent, clean run.' },
   { step: '03', title: 'Print', text: 'DTG and heat-press techniques bring each piece to life with precision.' },
   { step: '04', title: 'Finish', text: 'Every item is checked, pressed, and finished for durability and detail.' },
@@ -44,7 +44,7 @@ export default function About() {
               <span className="text-transparent text-outline-yellow">Built to Wear.</span>
             </h1>
             <p className="font-body text-sm md:text-base text-[#C6C6C7] leading-relaxed max-w-xl">
-              Arada is your partner for high-quality apparel and custom prints. Based in Addis Ababa, we produce t-shirts, hoodies, uniforms, banners, and branded merchandise for individuals, teams, and businesses — combining creative design with reliable production, fast turnaround, and a commitment to detail.
+              Arada is your partner for high-quality apparel and custom prints. Based in Addis Ababa, we produce t-shirts, hoodies, uniforms, banners, and branded merchandise for individuals, teams, and businesses  -  combining creative design with reliable production, fast turnaround, and a commitment to detail.
             </p>
           </div>
           <div className="lg:col-span-6 flex items-center justify-center min-h-[220px] sm:min-h-[320px] lg:min-h-[420px] p-4 md:p-8">
@@ -94,7 +94,7 @@ export default function About() {
             <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#FAE500] mb-2">Mission</p>
             <h3 className="font-headline text-xl font-black uppercase tracking-tighter text-white mb-3">Create with Purpose</h3>
             <p className="font-body text-sm text-[#C6C6C7] leading-relaxed">
-              To design and produce high-quality apparel and prints that help people and brands express identity — with craft, consistency, and care in every piece.
+              To design and produce high-quality apparel and prints that help people and brands express identity  -  with craft, consistency, and care in every piece.
             </p>
           </div>
           <div className="border border-white/10 bg-[#000d1e]/50 p-7 md:p-8 premium-card">
@@ -114,7 +114,7 @@ export default function About() {
             <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#FAE500] mb-2">Values</p>
             <h3 className="font-headline text-xl font-black uppercase tracking-tighter text-white mb-3">Craft & Character</h3>
             <p className="font-body text-sm text-[#C6C6C7] leading-relaxed">
-              We value creativity, precision, and honesty in our work — staying rooted in local culture while pushing for clean execution and lasting quality.
+              We value creativity, precision, and honesty in our work  -  staying rooted in local culture while pushing for clean execution and lasting quality.
             </p>
           </div>
         </div>
@@ -159,7 +159,7 @@ export default function About() {
         </div>
         <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between border-t border-white/10 pt-10">
           <div>
-            <p className="font-headline text-2xl md:text-3xl font-black uppercase tracking-tighter text-white">Let’s Create Together</p>
+            <p className="font-headline text-2xl md:text-3xl font-black uppercase tracking-tighter text-white">Let's Create Together</p>
             <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#8e9099] mt-2">Shop the collection or start a B2B request</p>
           </div>
           <div className="flex flex-wrap gap-3">

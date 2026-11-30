@@ -120,7 +120,7 @@ export default function VFinal() {
       title: "Kinetic Series",
       sub: "Urban Lookbook",
       img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAwxQmKQkpuW3pwVy_9s78kqDj6FEPlEpWSK3YZLCAtjyM3valHV1e3hZd7Re_Khb87i1q-tVVIeCzY9ukLp2XeJ9AEKJXeuJdXPgJ-jXPDkSdWA-kDKPe8NCmDi1vIWXft3Rqp1t9sORIgQLYLQ95Ht8TSJbw6PIcs0xhCPdnVzaxh5NGxKVtcOIn8tmcO7Gp4INoAOccF_3mXeR3UglR1s1tJlbQUJBdENwXteF17vNzJKPoV1De2a0F4RsLpYtSkgBiJOUoyZ4I",
-      description: "Branded apparel collection for Kinetic Series ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â hoodies, tees, and lookbook pieces produced for their launch campaign.",
+      description: "Branded apparel collection for Kinetic Series  -  hoodies, tees, and lookbook pieces produced for their launch campaign.",
       services: ["Hoodies & Tees", "Lookbook Pieces", "Campaign Merch"],
       gallery: [
         "https://lh3.googleusercontent.com/aida-public/AB6AXuAwxQmKQkpuW3pwVy_9s78kqDj6FEPlEpWSK3YZLCAtjyM3valHV1e3hZd7Re_Khb87i1q-tVVIeCzY9ukLp2XeJ9AEKJXeuJdXPgJ-jXPDkSdWA-kDKPe8NCmDi1vIWXft3Rqp1t9sORIgQLYLQ95Ht8TSJbw6PIcs0xhCPdnVzaxh5NGxKVtcOIn8tmcO7Gp4INoAOccF_3mXeR3UglR1s1tJlbQUJBdENwXteF17vNzJKPoV1De2a0F4RsLpYtSkgBiJOUoyZ4I",
@@ -132,7 +132,7 @@ export default function VFinal() {
       title: "The Lab",
       sub: "Custom Dye Project",
       img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAZcPFgQLHmHWJk0C7BHSfba8b3fjPNMk-LFbgFqmGfdbPMQcJuHxknNowtVzPuQ4_XBynVI0lZNlbYWbPyFbtdX4HWgBj4xLetR89YBxU3KAfx6Qzt0DQ2AzsbbTyWtk5TicxdmKlCYyVS3JS1avMYhR0ASbwU8T54gnou1ZkBvxOp2CTkTJHRGir-1rKHWGJcFBQMxj_KXAHUNuMHVKPx0qoy1i8B0_YdhcQKERwHqcTs6pfpvgE0z-DZ0pv0npoEzjXD0WPDZLw",
-      description: "Custom dye and print project for The Lab ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â banners, tote bags, and limited-run garments with bespoke finishes.",
+      description: "Custom dye and print project for The Lab  -  banners, tote bags, and limited-run garments with bespoke finishes.",
       services: ["Banners & Signage", "Tote Bags", "Custom Dye Prints"],
       gallery: [
         "https://lh3.googleusercontent.com/aida-public/AB6AXuAZcPFgQLHmHWJk0C7BHSfba8b3fjPNMk-LFbgFqmGfdbPMQcJuHxknNowtVzPuQ4_XBynVI0lZNlbYWbPyFbtdX4HWgBj4xLetR89YBxU3KAfx6Qzt0DQ2AzsbbTyWtk5TicxdmKlCYyVS3JS1avMYhR0ASbwU8T54gnou1ZkBvxOp2CTkTJHRGir-1rKHWGJcFBQMxj_KXAHUNuMHVKPx0qoy1i8B0_YdhcQKERwHqcTs6pfpvgE0z-DZ0pv0npoEzjXD0WPDZLw",
@@ -154,7 +154,7 @@ export default function VFinal() {
     {
       label: "Banners",
       title: "Make It Seen",
-      desc: "Event backdrops, shop signage, and roll-ups that carry your brand loud and clear ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â indoors or out.",
+      desc: "Event backdrops, shop signage, and roll-ups that carry your brand loud and clear  -  indoors or out.",
       details: ["Event branding", "Shop signage", "Fast turnaround"],
       img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAIxgT1FMtN6gkr41jQ-StFkYrp11MinhBh4xpqw1MJ5cNQvieX3aTE2UgSfkcpuBCBCjLLinJ2A8SyY4HGgDGQge2lJnI2hdEVkA9FY-UIMEboMC771PlehQS50-71TbzK-SFFj7SdDEOKO0Ix3eMse4XyckGhivVvt94Pb3mjIGjx3kPdjiHx8ta3guE1zJXB0JgOvexuPqCwk82xpVow_l3W7hVgd3sZtgglSpyFskSjgkGOunH4ypwGp3P5wj3s-Kd7_5OjHe4",
       note: "Big format"
@@ -162,7 +162,7 @@ export default function VFinal() {
     {
       label: "Company Uniforms",
       title: "Dress the Team",
-      desc: "Consistent, branded uniforms for companies, crews, and events ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â printed in Addis with attention to detail.",
+      desc: "Consistent, branded uniforms for companies, crews, and events  -  printed in Addis with attention to detail.",
       details: ["Teams & staff", "Consistent branding", "Bulk orders"],
       img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCyOTQ8p88aNwT9ogipBnoE5feIEprnasXzTN_wRcG9LZnd0_cQUUe9GVvWZNt4XCRwzlV7txt5FfeQCOpqGHLjb-Ub-YsNhsUhAf8T1Z-8JJ-cCXKA5GUP4EBUV9L_9z3N1UdmNV6C5xVQICEqZYq44h-mHRtMxfc-DCogiWx-MCm2AhWeu02TOAM66NY80ZaQ69HIg4dvwLOnOYM5HfZz5NyCVYo4eZ6WU91K444G7D6v0zjmuv7wtm2-JzVFrC_2eRF4JCNyks8",
       note: "For companies"
@@ -184,7 +184,7 @@ export default function VFinal() {
           </div>
           <div className="relative z-10 w-full max-w-[100rem] mx-auto px-4 sm:px-6 md:px-12">
             <div className="max-w-3xl">
-              <p className="font-headline text-[#FAE500] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-[11px] sm:text-xs mb-4 md:mb-5 font-bold hero-enter" style={{ animationDelay: '80ms' }}>Printing &amp; Branding Ãƒâ€šÃ‚Â· Addis Ababa</p>
+              <p className="font-headline text-[#FAE500] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-[11px] sm:text-xs mb-4 md:mb-5 font-bold hero-enter" style={{ animationDelay: '80ms' }}>Printing &amp; Branding  ·  Addis Ababa</p>
               <h1 className="font-headline text-4xl sm:text-5xl md:text-6xl lg:text-[5.5rem] font-black tracking-tighter leading-[0.95] mb-5 md:mb-6 text-white drop-shadow-[0_0_30px_rgba(0,0,0,0.8)] hero-enter" style={{ animationDelay: '200ms' }}>
                 PRINTED WITH<br/>PURPOSE.<br/>
                 <span className="text-transparent text-outline-yellow">BUILT IN ADDIS.</span>
@@ -228,7 +228,7 @@ export default function VFinal() {
               </h2>
             </div>
             <p className="font-body text-sm md:text-base text-[#C6C6C7] leading-relaxed max-w-md">
-              Corporate merchandise, branded apparel, and promotional products ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â produced in Addis for businesses, events, and organizations.
+              Corporate merchandise, branded apparel, and promotional products  -  produced in Addis for businesses, events, and organizations.
             </p>
           </div>
 
@@ -469,7 +469,7 @@ export default function VFinal() {
             <p className="font-body text-[#8E9099] text-xs uppercase tracking-widest leading-loose">Bole Road, Next to Mega Building<br/>Addis Ababa, Ethiopia</p>
           </div>
           <div className="mt-8 pt-6 md:pt-8 border-t border-white/5">
-            <p className="font-body text-[10px] text-[#8E9099] uppercase tracking-[0.2em]">ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â© 2024 ARADA KINETIC EDITORIAL.</p>
+            <p className="font-body text-[10px] text-[#8E9099] uppercase tracking-[0.2em]">(c) 2024 ARADA KINETIC EDITORIAL.</p>
           </div>
         </div>
       </footer>
