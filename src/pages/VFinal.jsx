@@ -107,11 +107,11 @@ export default function VFinal() {
     {
       title: "Addis Jazz Fest",
       sub: "Official Merch",
-      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuA4N0D775zpo8p8rkR2afPFtARLuWoYmpzLSdVqw89niUgIezgnYazhMHbk0rLb6Yo53T3U2fA5NFrkE0h1z366qStqeSgH54d_X7VEVM6LjZS1hsx1iYN2HVFNBeH5CXWGYaT-7GKR-Ab0dghb0BSf0F4uo20sHjx3OmlA3Efn-rvoHrrTcddZUn0lz6Vz-qsND6T1UroxSwovdcEOPQLwJ7XXUlcww3adfL0n1I6ITvK2xmV8AaXWkwXit1DCtIirSRUtQQ2wug",
-      description: "Full merchandise production for Addis Jazz Fest ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â custom t-shirts, staff tees, and on-site event branding delivered on a tight timeline.",
+      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuA4N0D775zpo8p8rkR2afPFtARLuWoYmpzLSdVqw89niUgIezgnYazhMHbk0rLb6Yo53T3U2fA5NFrkE0h1z366qStqeSgH54d_X7VEVM6LjZS1hsx1iYN2HVFNBeH5CXWGYaT-7GKR-Ab0dghb0BSf0F4uo20sHjx3OmlA3EfnA_rvoHrrTcddZUn0lz6Vz-qsND6T1UroxSwovdcEOPQLwJ7XXUlcww3adfL0n1I6ITvK2xmV8AaXWkwXit1DCtIirSRUtQQ2wug",
+      description: "Full merchandise production for Addis Jazz Fest - custom t-shirts, staff tees, and on-site event branding delivered on a tight timeline.",
       services: ["Custom T-Shirts", "Staff Uniforms", "Event Branding"],
       gallery: [
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuA4N0D775zpo8p8rkR2afPFtARLuWoYmpzLSdVqw89niUgIezgnYazhMHbk0rLb6Yo53T3U2fA5NFrkE0h1z366qStqeSgH54d_X7VEVM6LjZS1hsx1iYN2HVFNBeH5CXWGYaT-7GKR-Ab0dghb0BSf0F4uo20sHjx3OmlA3Efn-rvoHrrTcddZUn0lz6Vz-qsND6T1UroxSwovdcEOPQLwJ7XXUlcww3adfL0n1I6ITvK2xmV8AaXWkwXit1DCtIirSRUtQQ2wug",
+        "https://lh3.googleusercontent.com/aida-public/AB6AXuA4N0D775zpo8p8rkR2afPFtARLuWoYmpzLSdVqw89niUgIezgnYazhMHbk0rLb6Yo53T3U2fA5NFrkE0h1z366qStqeSgH54d_X7VEVM6LjZS1hsx1iYN2HVFNBeH5CXWGYaT-7GKR-Ab0dghb0BSf0F4uo20sHjx3OmlA3EfnA_rvoHrrTcddZUn0lz6Vz-qsND6T1UroxSwovdcEOPQLwJ7XXUlcww3adfL0n1I6ITvK2xmV8AaXWkwXit1DCtIirSRUtQQ2wug",
         "https://lh3.googleusercontent.com/aida-public/AB6AXuBRgSRpv3nZGbwOkc8-N0_AA4fsAVIZsb4beRmXSUHQZxm2uNDlXIRGWUkWcgaf8tFXYD3rwSL1Z1YKaNWL0QCI7SY3cj_DkHS3Ol9oX7ndF-vxwPj9Pij-F43lqjAE_jhRuoS-lJ4CtDCo9mPgN5UULz6he5Gjj9kjhrjoZETwUv4mKN3wI8YvBVhKC5pCZ-EjH1R1AxWVA9t8qswsHlhsSAxMY_kB7CLBWaJ4GTUE0nIx6t63_y7iK8mS9poK5zXHf58IHVGEofY",
         "https://lh3.googleusercontent.com/aida-public/AB6AXuCyOTQ8p88aNwT9ogipBnoE5feIEprnasXzTN_wRcG9LZnd0_cQUUe9GVvWZNt4XCRwzlV7txt5FfeQCOpqGHLjb-Ub-YsNhsUhAf8T1Z-8JJ-cCXKA5GUP4EBUV9L_9z3N1UdmNV6C5xVQICEqZYq44h-mHRtMxfc-DCogiWx-MCm2AhWeu02TOAM66NY80ZaQ69HIg4dvwLOnOYM5HfZz5NyCVYo4eZ6WU91K444G7D6v0zjmuv7wtm2-JzVFrC_2eRF4JCNyks8"
       ]
