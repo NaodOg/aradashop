@@ -17,6 +17,42 @@ function Reveal({ as: Tag = 'div', className = '', children, delay = 0, ...props
   return <Tag ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }} {...props}>{children}</Tag>;
 }
 
+const projects = [
+  {
+    title: 'Addis Jazz Fest', sub: 'Official Merch',
+    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA4N0D775zpo8p8rkR2afPFtARLuWoYmpzLSdVqw89niUgIezgnYazhMHbk0rLb6Yo53T3U2fA5NFrkE0h1z366qStqeSgH54d_X7VEVM6LjZS1hsx1iYN2HVFNBeH5CXWGYaT-7GKR-Ab0dghb0BSf0F4uo20sHjx3OmlA3EfnA_rvoHrrTcddZUn0lz6Vz-qsND6T1UroxSwovdcEOPQLwJ7XXUlcww3adfL0n1I6ITvK2xmV8AaXWkwXit1DCtIirSRUtQQ2wug',
+    description: 'Full merchandise production for Addis Jazz Fest - custom t-shirts, staff tees, and on-site event branding delivered on a tight timeline.',
+    services: ['Custom T-Shirts', 'Staff Uniforms', 'Event Branding'],
+    gallery: [
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuA4N0D775zpo8p8rkR2afPFtARLuWoYmpzLSdVqw89niUgIezgnYazhMHbk0rLb6Yo53T3U2fA5NFrkE0h1z366qStqeSgH54d_X7VEVM6LjZS1hsx1iYN2HVFNBeH5CXWGYaT-7GKR-Ab0dghb0BSf0F4uo20sHjx3OmlA3EfnA_rvoHrrTcddZUn0lz6Vz-qsND6T1UroxSwovdcEOPQLwJ7XXUlcww3adfL0n1I6ITvK2xmV8AaXWkwXit1DCtIirSRUtQQ2wug',
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuBRgSRpv3nZGbwOkc8-N0_AA4fsAVIZsb4beRmXSUHQZxm2uNDlXIRGWUkWcgaf8tFXYD3rwSL1Z1YKaNWL0QCI7SY3cj_DkHS3Ol9oX7ndF-vxwPj9Pij-F43lqjAE_jhRuoS-lJ4CtDCo9mPgN5UULz6he5Gjj9kjhrjoZETwUv4mKN3wI8YvBVhKC5pCZ-EjH1R1AxWVA9t8qswsHlhsSAxMY_kB7CLBWaJ4GTUE0nIx6t63_y7iK8mS9poK5zXHf58IHVGEofY',
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuCyOTQ8p88aNwT9ogipBnoE5feIEprnasXzTN_wRcG9LZnd0_cQUUe9GVvWZNt4XCRwzlV7txt5FfeQCOpqGHLjb-Ub-YsNhsUhAf8T1Z-8JJ-cCXKA5GUP4EBUV9L_9z3N1UdmNV6C5xVQICEqZYq44h-mHRtMxfc-DCogiWx-MCm2AhWeu02TOAM66NY80ZaQ69HIg4dvwLOnOYM5HfZz5NyCVYo4eZ6WU91K444G7D6v0zjmuv7wtm2-JzVFrC_2eRF4JCNyks8',
+    ],
+  },
+  {
+    title: 'Kinetic Series', sub: 'Urban Lookbook',
+    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAwxQmKQkpuW3pwVy_9s78kqDj6FEPlEpWSK3YZLCAtjyM3valHV1e3hZd7Re_Khb87i1q-tVVIeCzY9ukLp2XeJ9AEKJXeuJdXPgJ-jXPDkSdWA-kDKPe8NCmDi1vIWXft3Rqp1t9sORIgQLYLQ95Ht8TSJbw6PIcs0xhCPdnVzaxh5NGxKVtcOIn8tmcO7Gp4INoAOccF_3mXeR3UglR1s1tJlbQUJBdENwXteF17vNzJKPoV1De2a0F4RsLpYtSkgBiJOUoyZ4I',
+    description: 'Branded apparel collection for Kinetic Series - hoodies, tees, and lookbook pieces produced for their launch campaign.',
+    services: ['Hoodies & Tees', 'Lookbook Pieces', 'Campaign Merch'],
+    gallery: [
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuAwxQmKQkpuW3pwVy_9s78kqDj6FEPlEpWSK3YZLCAtjyM3valHV1e3hZd7Re_Khb87i1q-tVVIeCzY9ukLp2XeJ9AEKJXeuJdXPgJ-jXPDkSdWA-kDKPe8NCmDi1vIWXft3Rqp1t9sORIgQLYLQ95Ht8TSJbw6PIcs0xhCPdnVzaxh5NGxKVtcOIn8tmcO7Gp4INoAOccF_3mXeR3UglR1s1tJlbQUJBdENwXteF17vNzJKPoV1De2a0F4RsLpYtSkgBiJOUoyZ4I',
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuDXiruRApy-kp3NYkTsxIarJ2QMvty_4m6jvUyb7NzoyJ7l7us_r2rsR_6e_VtSJ7PFyUBoZFhWGOHlrRdsyEsi066N2CtFW9tYNYH2XAlmvrXpSVQfBKdzLAcm_q765lxRbJd0tJkkDtf4Fier7EN6NZV4jBLYJE0RWh-FJo9NFqb5-KgrbedQt11IUW_pC11DogvE04qzKutKQQVDO-lo-41xrPm_4zEM53apwUJLXq6t1lJWOlMb6XSNmQ1GiLjnFoS9jOpSD6s',
+      'https://lh3.googleusercontent.com/aida-public/AB6AXu-bQ3zrbi-oSXZUzHnqQfxGGuSsU0MPa8I0vxu_n5N2O_DZWvLwguIipF-2asTEPdx5rHxBRnfa4c8K46_uoIYLhdqioQR42JFGTjFKxta60BMuWNNmGxsK64rTSrJtTjtIjI3YJNLFTjuOkrQG5bymueHAEX0ekk_bWr_YT3Hx9GJoeLd_SLaZVCxDpHrRFY3W4CtBUCcORwr1L11u8rbvrrNZ-y2cD4DgEMiZEoxlFEnRfnLGqZfPnvx_GnWAwXqrHTazlVPmwo',
+    ],
+  },
+  {
+    title: 'The Lab', sub: 'Custom Dye Project',
+    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAZcPFgQLHmHWJk0C7BHSfba8b3fjPNMk-LFbgFqmGfdbPMQcJuHxknNowtVzPuQ4_XBynVI0lZNlbYWbPyFbtdX4HWgBj4xLetR89YBxU3KAfx6Qzt0DQ2AzsbbTyWtk5TicxdmKlCYyVS3JS1avMYhR0ASbwU8T54gnou1ZkBvxOp2CTkTJHRGir-1rKHWGJcFBQMxj_KXAHUNuMHVKPx0qoy1i8B0_YdhcQKERwHqcTs6pfpvgE0z-DZ0pv0npoEzjXD0WPDZLw',
+    description: 'Custom dye and print project for The Lab - banners, tote bags, and limited-run garments with bespoke finishes.',
+    services: ['Banners & Signage', 'Tote Bags', 'Custom Dye Prints'],
+    gallery: [
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuAZcPFgQLHmHWJk0C7BHSfba8b3fjPNMk-LFbgFqmGfdbPMQcJuHxknNowtVzPuQ4_XBynVI0lZNlbYWbPyFbtdX4HWgBj4xLetR89YBxU3KAfx6Qzt0DQ2AzsbbTyWtk5TicxdmKlCYyVS3JS1avMYhR0ASbwU8T54gnou1ZkBvxOp2CTkTJHRGir-1rKHWGJcFBQMxj_KXAHUNuMHVKPx0qoy1i8B0_YdhcQKERwHqcTs6pfpvgE0z-DZ0pv0npoEzjXD0WPDZLw',
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuBqo2lg4dIkWdGWCAZoa1ZVjXJ5QEKsjvR6fstdRPSLBccDbziTg94TWmmJ74HwKD6JOd-Zqv9VbSp1MgyRReB9Vi9Fp1NxlrVrfAcqVRPkkQEbIjc8w0RWdSLjpQXuYLbDlgN2g2KuTF3TP1Q2DHpdd2pYidkuI50dvTG67euIZiDPM8sAn3AK166CPbv-CC5lc-DoocRhc2HS-oHmE2v-U2gLrXkDM0BNQxqzEOdByxjn1bpiex4xeupqQN31gQoPFiGnGZYK6bM',
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuAIxgT1FMtN6gkr41jQ-StFkYrp11MinhBh4xpqw1MJ5cNQvieX3aTE2UgSfkcpuBCBCjLLinJ2A8SyY4HGgDGQge2lJnI2hdEVkA9FY-UIMEboMC771PlehQS50-71TbzK-SFFj7SdDEOKO0Ix3eMse4XyckGhivVvt94Pb3mjIGjx3kPdjiHx8ta3guE1zJXB0JgOvexuPqCwk82xpVow_l3W7hVgd3sZtgglSpyFskSjgkGOunH4ypwGp3P5wj3s-Kd7_5OjHe4',
+    ],
+  },
+];
+
 const services = [
   {
     id: 'corporate-merchandise', icon: 'inventory_2', num: '01', title: 'Corporate Merchandise',
@@ -26,6 +62,7 @@ const services = [
     bestFor: ['Companies & startups', 'NGOs & institutions', 'Product launches', 'Conferences & events'],
     options: ['Logo placement guidance', 'Color-matched branding', 'Bulk packaging', 'Mixed item packages'],
     quoteNeeds: ['Item types and quantities', 'Logo/artwork files', 'Deadline and delivery location', 'Branding preference'],
+    projectIndexes: [0, 1],
   },
   {
     id: 'custom-apparel', icon: 'checkroom', num: '02', title: 'Custom Apparel & Uniforms',
@@ -35,6 +72,7 @@ const services = [
     bestFor: ['Staff uniforms', 'Events & activations', 'Schools & teams', 'Brand drops'],
     options: ['DTG and heat-press printing', 'Size runs S-XXL', 'Front/back/sleeve placement', 'Sample/approval before full run'],
     quoteNeeds: ['Garment type and sizes', 'Quantity per size', 'Print placement', 'Artwork and deadline'],
+    projectIndexes: [0, 1],
   },
   {
     id: 'promo-products', icon: 'shopping_bag', num: '03', title: 'Tote Bags & Promo Products',
@@ -44,6 +82,7 @@ const services = [
     bestFor: ['Retail & pop-ups', 'Corporate campaigns', 'Community events', 'Brand awareness'],
     options: ['Single or multi-item orders', 'Custom branding placement', 'Bulk quantities', 'On-request product sourcing'],
     quoteNeeds: ['Product type', 'Quantity', 'Branding area/logo', 'Needed-by date'],
+    projectIndexes: [2, 0],
   },
   {
     id: 'banners-packaging', icon: 'campaign', num: '04', title: 'Banners, Stickers & Packaging',
@@ -53,6 +92,7 @@ const services = [
     bestFor: ['Events & exhibitions', 'Shop signage', 'Product packaging', 'Launches & activations'],
     options: ['Custom sizes', 'Indoor/outdoor use guidance', 'Label/sticker runs', 'Packaging branding'],
     quoteNeeds: ['Size/dimensions', 'Quantity', 'Where it will be used', 'Artwork file'],
+    projectIndexes: [2, 0],
   },
 ];
 
@@ -74,6 +114,29 @@ const faqs = [
 
 export default function Services() {
   const [openFaq, setOpenFaq] = React.useState(0);
+  const [selectedProject, setSelectedProject] = React.useState(null);
+  const [modalOpen, setModalOpen] = React.useState(false);
+  const closeTimer = React.useRef(null);
+
+  const openProject = (item) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setSelectedProject(item);
+    requestAnimationFrame(() => requestAnimationFrame(() => setModalOpen(true)));
+  };
+  const closeProject = () => {
+    setModalOpen(false);
+    closeTimer.current = setTimeout(() => setSelectedProject(null), 320);
+  };
+
+  React.useEffect(() => {
+    if (!selectedProject) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => { if (e.key === 'Escape') closeProject(); };
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
+  }, [selectedProject]);
+
   return (
     <div className="min-h-screen bg-[#001b3d] text-[#e2e2e2] font-body pt-28 pb-20 page-fade selection:bg-[#FAE500] selection:text-[#001B3D]">
       <section className="relative overflow-hidden border-b border-white/10">
@@ -111,7 +174,10 @@ export default function Services() {
                   <div className="flex items-start justify-between mb-6"><div className="w-12 h-12 border border-[#FAE500]/35 flex items-center justify-center"><span className="material-symbols-outlined text-[#FAE500]">{s.icon}</span></div><span className="font-mono text-[10px] text-white/25 uppercase tracking-[0.3em]">{s.num}</span></div>
                   <h3 className="font-headline text-2xl md:text-4xl font-black uppercase tracking-tighter text-white mb-3 leading-[0.95]">{s.title}</h3>
                   <p className="font-body text-sm md:text-base text-[#FAE500]/90 leading-relaxed mb-4">{s.lead}</p>
-                  <p className="font-body text-sm text-[#C6C6C7] leading-relaxed">{s.detail}</p>
+                  <p className="font-body text-sm text-[#C6C6C7] leading-relaxed mb-6">{s.detail}</p>
+                  <button type="button" onClick={() => openProject(projects[s.projectIndexes[0]])} className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#FAE500] border border-[#FAE500]/30 px-4 py-3 hover:bg-[#FAE500]/10 transition-colors">
+                    <span className="material-symbols-outlined text-[16px]">visibility</span>View Projects
+                  </button>
                 </div>
                 <div className="lg:col-span-7 p-7 md:p-10 grid grid-cols-1 sm:grid-cols-2 gap-8">
                   <div><p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8e9099] mb-3">Typical Items</p><ul className="space-y-2">{s.items.map((it) => <li key={it} className="font-body text-sm text-[#C6C6C7] flex gap-2"><span className="text-[#FAE500] mt-[2px]">•</span><span>{it}</span></li>)}</ul></div>
@@ -165,6 +231,28 @@ export default function Services() {
           </Reveal>
         </div>
       </section>
+
+      {selectedProject && (
+        <div className="fixed inset-0 z-[70] bg-[#001B3D]/80 flex items-center justify-center p-4 md:p-8 overflow-hidden overscroll-none modal-overlay" data-open={modalOpen} onClick={closeProject}>
+          <div className="bg-[#000d1e]/95 border border-white/10 max-w-4xl w-full max-h-[90vh] overflow-y-auto overscroll-contain rounded-2xl modal-panel shadow-[0_40px_120px_-30px_rgba(0,0,0,0.7)]" data-open={modalOpen} onClick={(e) => e.stopPropagation()}>
+            <div className="relative overflow-hidden">
+              <img src={selectedProject.img} alt={selectedProject.title} className="w-full h-52 sm:h-64 md:h-72 object-cover" />
+              <button type="button" onClick={closeProject} className="absolute top-4 right-4 h-10 w-10 flex items-center justify-center bg-[#001B3D]/80 border border-white/20 text-white hover:text-[#FAE500] hover:border-[#FAE500]/50 transition-colors" aria-label="Close"><span className="material-symbols-outlined">close</span></button>
+            </div>
+            <div className="p-6 md:p-8">
+              <span className="font-mono text-[10px] text-[#FAE500] uppercase tracking-[0.3em]">{selectedProject.sub}</span>
+              <h3 className="mt-2 font-headline text-3xl md:text-4xl font-black uppercase tracking-tighter text-white">{selectedProject.title}</h3>
+              <p className="mt-4 font-body text-sm md:text-base text-[#C6C6C7] leading-relaxed max-w-3xl">{selectedProject.description}</p>
+              <div className="mt-6"><p className="font-mono text-[10px] uppercase tracking-widest text-[#FAE500] mb-3">What We Did</p><div className="flex flex-wrap gap-2">{selectedProject.services.map((service) => <span key={service} className="font-mono text-[10px] uppercase tracking-widest text-white bg-white/5 border border-white/10 px-3 py-2">{service}</span>)}</div></div>
+              <div className="mt-8"><p className="font-mono text-[10px] uppercase tracking-widest text-[#FAE500] mb-3">Project Images</p><div className="grid grid-cols-1 sm:grid-cols-3 gap-3">{selectedProject.gallery.map((img, idx) => <div key={idx} className="aspect-square bg-[#00142D] border border-white/10 overflow-hidden"><img src={img} alt={`${selectedProject.title} ${idx + 1}`} className="w-full h-full object-cover" /></div>)}</div></div>
+              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                <Link to="/b2b" onClick={closeProject} className="inline-flex items-center justify-center bg-[#FAE500] text-[#001B3D] font-headline font-black uppercase tracking-[0.2em] px-6 py-3 text-[11px] hover:bg-white transition-colors">Start a Similar Project</Link>
+                <button type="button" onClick={closeProject} className="inline-flex items-center justify-center border border-white/20 text-white font-headline font-bold uppercase tracking-[0.2em] px-6 py-3 text-[11px] hover:border-[#FAE500]/50 hover:text-[#FAE500] transition-colors">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <section className="max-w-[1200px] mx-auto px-6 md:px-10">
         <Reveal className="border border-[#FAE500]/20 bg-gradient-to-r from-[#FAE500]/[0.06] to-transparent p-8 md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
