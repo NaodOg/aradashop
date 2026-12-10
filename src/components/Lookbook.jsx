@@ -61,17 +61,26 @@ export default function Lookbook({ products = [] }) {
       posRef.current += (targetRef.current - posRef.current) * 0.14;
       if (Math.abs(targetRef.current - posRef.current) < 0.001) posRef.current = targetRef.current;
       const pos = posRef.current;
-      const spread = Math.min(stage.clientWidth * 0.075, 78);
+      const spread = Math.min(stage.clientWidth * 0.085, 92);
       cards.forEach((el, i) => {
-        const s = mod(i - pos + 1, N) - 1;
-        let tx, sc, blur, op, bri;
-        if (s >= 0) { tx = s * spread; sc = Math.max(1 - s * 0.13, .42); blur = s * 2.2; op = Math.max(1 - s * 0.16, .22) * Math.min(1, N - 1 - s); bri = 1 - s * 0.08; }
-        else { tx = s * stage.clientWidth * 0.42; sc = 1 + s * 0.06; blur = -s * 5; op = 1 + s * 1.05; bri = 1; }
-        el.style.transform = `translate3d(${tx}px,${-Math.max(s,0) * 10}px,${-Math.max(s,0) * 50}px) scale(${sc})`;
-        el.style.filter = `blur(${blur.toFixed(2)}px) brightness(${bri.toFixed(2)})`;
+        const raw = i - pos;
+        let s = mod(raw + N, N);
+        if (s > N - 0.5) s -= N; // [-0.5 .. N-0.5], so active is near 0 and "next" is +1 (stacked behind)
+        let tx, ty, sc, blur, op, bri, z;
+        if (s >= -0.55 && s < 0) {
+          // leaving to the left
+          const p = -s;
+          tx = -p * stage.clientWidth * 0.55; ty = p * 18; sc = 1 - p * 0.05; blur = p * 5; op = 1 - p * 1.1; bri = 1 - p * 0.15; z = 120;
+        } else {
+          // stacked behind to the right
+          const d = Math.max(0, s);
+          tx = d * spread; ty = -d * 10; sc = Math.max(1 - d * 0.1, 0.55); blur = d === 0 ? 0 : 1.8 + d * 2.4; op = Math.max(1 - d * 0.18, 0.2); bri = Math.max(1 - d * 0.12, 0.55); z = 100 - Math.round(d * 10);
+        }
+        el.style.transform = `translate3d(${tx}px,${ty}px,${-Math.max(s,0) * 70}px) scale(${sc})`;
+        el.style.filter = `blur(${blur.toFixed(2)}px) brightness(${bri.toFixed(2)}) saturate(${(0.85 + bri * 0.15).toFixed(2)})`;
         el.style.opacity = Math.max(op, 0).toFixed(3);
-        el.style.zIndex = String(100 - Math.round((s + 1) * 10));
-        el.style.pointerEvents = op < 0.05 ? 'none' : '';
+        el.style.zIndex = String(z);
+        el.style.pointerEvents = Math.max(op, 0) < 0.08 ? 'none' : '';
       });
       const shift = mod(pos * perLook * stride, W);
       const pad = Math.min(rail.clientWidth * 0.05, 40);
@@ -154,7 +163,6 @@ export default function Lookbook({ products = [] }) {
       const dx = Math.abs(e.deltaX);
       const dy = Math.abs(e.deltaY);
       if (dx < 8 && dy < 8) return;
-      // prefer horizontal/trackpad swipe; allow shift+wheel
       if (dx > dy * 0.8 || e.shiftKey) {
         e.preventDefault();
         const delta = dx > dy * 0.8 ? e.deltaX : e.deltaY;
@@ -201,9 +209,9 @@ export default function Lookbook({ products = [] }) {
           const hero = L.pieces[0];
           return (
             <article key={L.name + i} data-card onClick={() => { if (dragRef.current.moved < 8) { const d = mod(i - Math.round(targetRef.current), N); targetRef.current = Math.round(targetRef.current) + (d > N/2 ? d - N : d); } }}
-              className="absolute top-6 left-1/2 w-[min(68vw,300px)] aspect-[4/5] -translate-x-[58%] rounded-sm overflow-hidden border border-white/10 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] will-change-transform"
-              style={{ background: `linear-gradient(160deg, ${L.bg}, #000d1e)` }}>
-              {hero.image && <img src={hero.image} alt={hero.name} className="absolute inset-0 w-full h-full object-cover opacity-75" draggable="false" />}
+              className="absolute top-6 left-1/2 w-[min(68vw,300px)] aspect-[4/5] -translate-x-[62%] rounded-sm overflow-hidden border border-white/10 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] will-change-transform"
+              style={{ background: `linear-gradient(160deg, ${L.bg}, #000d1e)`, transformOrigin: '50% 85%' }}>
+              {hero.image && <img src={hero.image} alt={hero.name} className="absolute inset-0 w-full h-full object-cover opacity-80" draggable="false" />}
               <div className="absolute inset-0 bg-gradient-to-t from-[#001B3D] via-[#001B3D]/10 to-transparent"></div>
               <div className="absolute left-4 right-4 bottom-4 flex justify-between items-end gap-3">
                 <div><p className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#FAE500] mb-1">Look {i + 1}</p><h3 className="font-headline text-lg md:text-xl font-black uppercase tracking-tighter text-white leading-none">{L.name}</h3></div>
