@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from 'convex/react';
 import { api } from '../../convex/_generated/api';
+import Lookbook from '../components/Lookbook';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Products' },
@@ -49,7 +50,7 @@ export default function Products() {
               <span className="text-[#C6C6C7]">Products</span>
             </nav>
             <h1 className="font-headline text-3xl md:text-4xl font-black uppercase tracking-tighter text-white">
-              Products
+              Arada Collection
             </h1>
           </div>
           {!loading && (
@@ -58,6 +59,8 @@ export default function Products() {
             </p>
           )}
         </div>
+
+        <Lookbook />
 
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-white/10 pb-5 mb-10">
           <div className="flex items-center gap-x-6 gap-y-2 overflow-x-auto">
