@@ -60,7 +60,7 @@ export default function Products() {
           )}
         </div>
 
-        <Lookbook />
+        <Lookbook products={list} />
 
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-white/10 pb-5 mb-10">
           <div className="flex items-center gap-x-6 gap-y-2 overflow-x-auto">

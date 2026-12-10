@@ -2,52 +2,50 @@
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
-const LOOKS = [
-  { name: 'Core Drop', bg: '#0b2545', pieces: [
-    { n: 'Arada Core Tee', p: 1200, t: 'tee', c: '#e7e2d6', img: 'https://images.pexels.com/photos/33650433/pexels-photo-33650433.jpeg?auto=compress&cs=tinysrgb&w=900' },
-    { n: 'Utility Tote', p: 850, t: 'tote', c: '#d8c89a', img: 'https://images.pexels.com/photos/1214212/pexels-photo-1214212.jpeg?auto=compress&cs=tinysrgb&w=900' },
-    { n: 'Signature Cap', p: 700, t: 'cap', c: '#FAE500', img: 'https://images.pexels.com/photos/6620972/pexels-photo-6620972.jpeg?auto=compress&cs=tinysrgb&w=900' },
-  ]},
-  { name: 'Street Uniform', bg: '#001f40', pieces: [
-    { n: 'Kinetic Hoodie', p: 2500, t: 'hoodie', c: '#cfd8e3', img: 'https://images.pexels.com/photos/33650426/pexels-photo-33650426.jpeg?auto=compress&cs=tinysrgb&w=900' },
-    { n: 'Arada Core Tee', p: 1200, t: 'tee', c: '#f1efe8', img: 'https://images.pexels.com/photos/33650424/pexels-photo-33650424.jpeg?auto=compress&cs=tinysrgb&w=900' },
-    { n: 'Utility Tote', p: 850, t: 'tote', c: '#efe3b0', img: 'https://images.pexels.com/photos/1214212/pexels-photo-1214212.jpeg?auto=compress&cs=tinysrgb&w=900' },
-  ]},
-  { name: 'Print Studio', bg: '#0a1f35', pieces: [
-    { n: 'Sweater', p: 2400, t: 'sweater', c: '#FAE500', img: 'https://images.pexels.com/photos/40241484/pexels-photo-40241484.jpeg?auto=compress&cs=tinysrgb&w=900' },
-    { n: 'Arada Core Tee', p: 1200, t: 'tee', c: '#e8e4d8', img: 'https://images.pexels.com/photos/33650433/pexels-photo-33650433.jpeg?auto=compress&cs=tinysrgb&w=900' },
-    { n: 'Signature Cap', p: 700, t: 'cap', c: '#1a2433', img: 'https://images.pexels.com/photos/25809234/pexels-photo-25809234.jpeg?auto=compress&cs=tinysrgb&w=900' },
-  ]},
-];
-
 const fmt = (n) => `ETB ${Number(n).toLocaleString('en-US')}`;
 const mod = (a, n) => ((a % n) + n) % n;
+const isApparel = (c) => ['tshirt', 'sweater', 'hoodie'].includes(c);
+const defaultSize = (p) => (isApparel(p.category) ? 'M' : 'ONE');
+const BG = ['#0b2545', '#001f40', '#0a1f35', '#102a3d'];
 
-export default function Lookbook() {
+export default function Lookbook({ products = [] }) {
   const navigate = useNavigate();
   const { addItems } = useCart();
   const stageRef = useRef(null);
   const railRef = useRef(null);
   const trackRef = useRef(null);
-  const [bag, setBag] = useState([]);
+  const [added, setAdded] = useState(0);
   const [idx, setIdx] = useState(0);
   const posRef = useRef(0);
   const targetRef = useRef(0);
   const dragRef = useRef({ on: false, moved: 0, x: 0, start: 0 });
   const railDragRef = useRef({ on: false, moved: 0, x: 0, start: 0 });
 
-  const N = LOOKS.length;
-  const flat = useMemo(() => LOOKS.flatMap((L, li) => L.pieces.map((pc, pi) => ({ ...pc, li, pi }))), []);
-  const copies = 3;
-  const railItems = useMemo(() => Array.from({ length: copies }, () => flat).flat(), [flat]);
+  const looks = useMemo(() => {
+    const src = (products || []).filter((p) => p && p.is_available !== false);
+    if (src.length < 2) return [];
+    const names = ['Core Drop', 'Street Uniform', 'Print Studio', 'Addis Edit'];
+    const out = [];
+    for (let i = 0; i < src.length; i += 3) {
+      const pieces = src.slice(i, i + 3);
+      if (pieces.length < 2 && out.length) { out[out.length - 1].pieces.push(...pieces); break; }
+      if (pieces.length < 2) break;
+      out.push({ name: names[out.length] || `Look ${out.length + 1}`, bg: BG[out.length % BG.length], pieces });
+    }
+    return out.slice(0, 4);
+  }, [products]);
+
+  const N = looks.length;
+  const flat = useMemo(() => looks.flatMap((L, li) => L.pieces.map((pc, pi) => ({ ...pc, li, pi }))), [looks]);
+  const railItems = useMemo(() => (flat.length ? Array.from({ length: 3 }, () => flat).flat() : []), [flat]);
 
   const add = (list) => {
-    setBag((b) => [...b, ...list]);
-    list.forEach((pc) => addItems({ _id: `lookbook:${pc.n}`, name: pc.n, slug: pc.n.toLowerCase().replace(/[^a-z0-9]+/g, '-'), image: pc.img, price: pc.p }, [{ size: 'ONE', quantity: 1 }]));
+    list.forEach((p) => addItems(p, [{ size: defaultSize(p), quantity: 1 }]));
+    setAdded((n) => n + list.length);
   };
-  const total = bag.reduce((s, x) => s + x.p, 0);
 
   useEffect(() => {
+    if (!N) return;
     const stage = stageRef.current;
     const rail = railRef.current;
     const track = trackRef.current;
@@ -56,8 +54,8 @@ export default function Lookbook() {
     const cards = Array.from(stage.querySelectorAll('[data-card]'));
     const pieces = Array.from(track.querySelectorAll('[data-piece]'));
     const stride = 170;
-    const perLook = LOOKS[0].pieces.length;
-    const W = flat.length * stride;
+    const perLook = Math.max(looks[0]?.pieces.length || 1, 1);
+    const W = Math.max(flat.length * stride, 1);
     const render = () => {
       posRef.current += (targetRef.current - posRef.current) * 0.12;
       if (Math.abs(targetRef.current - posRef.current) < 0.001) posRef.current = targetRef.current;
@@ -84,7 +82,7 @@ export default function Lookbook() {
     };
     raf = requestAnimationFrame(render);
     return () => cancelAnimationFrame(raf);
-  }, [N, flat.length]);
+  }, [N, flat.length, looks]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -94,7 +92,7 @@ export default function Lookbook() {
     const onUp = () => { const d = dragRef.current; if (!d.on) return; d.on = false; if (d.moved < 6) return; targetRef.current = Math.round(targetRef.current); };
     stage.addEventListener('pointerdown', onDown); window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp);
     return () => { stage.removeEventListener('pointerdown', onDown); window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); };
-  }, []);
+  }, [N]);
 
   useEffect(() => {
     const rail = railRef.current; if (!rail) return;
@@ -103,9 +101,10 @@ export default function Lookbook() {
     const onUp = () => { const d = railDragRef.current; if (!d.on) return; d.on = false; if (d.moved < 6) return; targetRef.current = Math.round(targetRef.current); };
     rail.addEventListener('pointerdown', onDown); window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp);
     return () => { rail.removeEventListener('pointerdown', onDown); window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); };
-  }, []);
+  }, [N]);
 
-  const active = LOOKS[idx];
+  if (!N) return null;
+  const active = looks[idx] || looks[0];
   const go = (dir) => { targetRef.current = Math.round(targetRef.current) + dir; };
 
   return (
@@ -121,21 +120,21 @@ export default function Lookbook() {
         </div>
         <div className="flex items-center gap-4">
           <div className="text-right">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8e9099]">{bag.length} item{bag.length === 1 ? '' : 's'} added</p>
-            <p className="font-headline text-lg font-black text-[#FAE500]">{fmt(total)}</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8e9099]">{added} item{added === 1 ? '' : 's'} added</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8e9099]">from this lookbook</p>
           </div>
           <button onClick={() => navigate('/cart')} className="bg-[#FAE500] text-[#001B3D] font-headline font-black uppercase tracking-[0.15em] px-5 py-3 text-[11px] hover:bg-white transition-colors">Go to Cart</button>
         </div>
       </div>
 
       <div ref={stageRef} className="relative h-[340px] sm:h-[420px] md:h-[500px] cursor-grab active:cursor-grabbing select-none touch-pan-y" style={{ perspective: '1200px' }}>
-        {LOOKS.map((L, i) => {
+        {looks.map((L, i) => {
           const hero = L.pieces[0];
           return (
-            <article key={L.name} data-card onClick={() => { if (dragRef.current.moved < 8) { const d = mod(i - Math.round(targetRef.current), N); targetRef.current = Math.round(targetRef.current) + (d > N/2 ? d - N : d); } }}
+            <article key={L.name + i} data-card onClick={() => { if (dragRef.current.moved < 8) { const d = mod(i - Math.round(targetRef.current), N); targetRef.current = Math.round(targetRef.current) + (d > N/2 ? d - N : d); } }}
               className="absolute top-6 left-1/2 w-[min(68vw,300px)] aspect-[4/5] -translate-x-[58%] rounded-sm overflow-hidden border border-white/10 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] will-change-transform"
               style={{ background: `linear-gradient(160deg, ${L.bg}, #000d1e)` }}>
-              <img src={hero.img} alt={hero.n} className="absolute inset-0 w-full h-full object-cover opacity-75" />
+              {hero.image && <img src={hero.image} alt={hero.name} className="absolute inset-0 w-full h-full object-cover opacity-75" />}
               <div className="absolute inset-0 bg-gradient-to-t from-[#001B3D] via-[#001B3D]/10 to-transparent"></div>
               <div className="absolute left-4 right-4 bottom-4 flex justify-between items-end gap-3">
                 <div><p className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#FAE500] mb-1">Look {i + 1}</p><h3 className="font-headline text-lg md:text-xl font-black uppercase tracking-tighter text-white leading-none">{L.name}</h3></div>
@@ -150,7 +149,7 @@ export default function Lookbook() {
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#FAE500] mb-1">Selected look</p>
           <h3 className="font-headline text-2xl font-black uppercase tracking-tighter text-white">{active.name}</h3>
-          <p className="font-mono text-xs text-[#8e9099] mt-1">{active.pieces.map(p => p.n).join(' / ')}</p>
+          <p className="font-mono text-xs text-[#8e9099] mt-1">{active.pieces.map(p => p.name).join(' / ')}</p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <button onClick={() => go(-1)} aria-label="Previous look" className="w-11 h-11 border border-white/20 text-white hover:border-[#FAE500] hover:text-[#FAE500] transition-colors"><span className="material-symbols-outlined">west</span></button>
@@ -162,17 +161,17 @@ export default function Lookbook() {
       <div ref={railRef} className="relative overflow-hidden border-t border-white/10 py-4 cursor-grab active:cursor-grabbing select-none touch-pan-y" style={{ WebkitMaskImage: 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)', maskImage: 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)' }}>
         <div ref={trackRef} className="flex gap-3 w-max will-change-transform px-4">
           {railItems.map((pc, i) => (
-            <button key={`${pc.li}-${pc.pi}-${i}`} data-look={pc.li} type="button" onClick={() => { if (railDragRef.current.moved < 8) add([pc]); }} className="rail-piece w-[150px] shrink-0 text-left border border-white/10 bg-white/[0.03] p-3 opacity-45 hover:opacity-100 hover:border-[#FAE500]/30 transition-all [&.is-on]:opacity-100 [&.is-on]:bg-white/[0.07] [&.is-on]:border-[#FAE500]/25">
+            <button key={`${pc._id}-${i}`} data-look={pc.li} type="button" onClick={() => { if (railDragRef.current.moved < 8) add([pc]); }} className="rail-piece w-[150px] shrink-0 text-left border border-white/10 bg-white/[0.03] p-3 opacity-45 hover:opacity-100 hover:border-[#FAE500]/30 transition-all [&.is-on]:opacity-100 [&.is-on]:bg-white/[0.07] [&.is-on]:border-[#FAE500]/25">
               <div className="aspect-[4/3] bg-[#000d1e] border border-white/5 overflow-hidden mb-3">
-                <img src={pc.img} alt={pc.n} className="w-full h-full object-cover" loading="lazy" />
+                {pc.image ? <img src={pc.image} alt={pc.name} className="w-full h-full object-cover" loading="lazy" /> : <div className="w-full h-full flex items-center justify-center text-[#FAE500]/30 font-headline text-xs">ARADA</div>}
               </div>
-              <p className="font-headline text-[11px] font-bold uppercase tracking-tight text-white leading-tight line-clamp-2 min-h-[2.2em]">{pc.n}</p>
-              <div className="mt-2 flex items-center justify-between gap-2"><span className="font-mono text-[10px] text-[#FAE500]">{fmt(pc.p)}</span><span className="w-6 h-6 border border-white/20 text-white grid place-items-center text-sm">+</span></div>
+              <p className="font-headline text-[11px] font-bold uppercase tracking-tight text-white leading-tight line-clamp-2 min-h-[2.2em]">{pc.name}</p>
+              <div className="mt-2 flex items-center justify-between gap-2"><span className="font-mono text-[10px] text-[#FAE500]">{fmt(pc.price)}</span><span className="w-6 h-6 border border-white/20 text-white grid place-items-center text-sm">+</span></div>
             </button>
           ))}
         </div>
       </div>
-      <p className="px-5 md:px-8 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#8e9099] border-t border-white/5">Drag the runway or rail - click a piece to add it</p>
+      <p className="px-5 md:px-8 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#8e9099] border-t border-white/5">Drag the runway or rail - click a piece to add it (apparel defaults to size M; adjust in cart/product page)</p>
     </section>
   );
 }
