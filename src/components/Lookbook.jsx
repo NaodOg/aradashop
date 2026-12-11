@@ -12,6 +12,8 @@ export default function Lookbook({ products = [] }) {
   const navigate = useNavigate();
   const { addItems } = useCart();
   const stageRef = useRef(null);
+  const railRef = useRef(null);
+  const railDrag = useRef({ down: false, moved: 0, x: 0, left: 0 });
   const [added, setAdded] = useState(0);
   const [bagTotal, setBagTotal] = useState(0);
   const [idx, setIdx] = useState(0);
@@ -24,10 +26,10 @@ export default function Lookbook({ products = [] }) {
     const src = (products || []).filter((p) => p && p.is_available !== false);
     if (src.length < 2) return [];
     const names = ['Core Drop', 'Street Uniform', 'Print Studio', 'Addis Edit', 'Night Market', 'Studio Drop'];
-    const chunkSize = 2;
     const out = [];
-    for (let i = 0; i < src.length; i += chunkSize) {
-      const pieces = src.slice(i, i + chunkSize);
+    const size = src.length <= 4 ? 2 : 3;
+    for (let i = 0; i < src.length; i += size) {
+      const pieces = src.slice(i, i + size);
       if (!pieces.length) break;
       if (pieces.length === 1 && out.length) { out[out.length - 1].pieces.push(pieces[0]); break; }
       out.push({ name: names[out.length] || `Look ${out.length + 1}`, bg: BG[out.length % BG.length], pieces });
@@ -190,10 +192,10 @@ export default function Lookbook({ products = [] }) {
         </div>
       </div>
 
-      <div className="relative mt-3 sm:mt-6 px-4 sm:px-8 md:px-10">
-        <div className="flex gap-2.5 sm:gap-3 overflow-x-auto pb-1 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div ref={railRef} className="relative mt-3 sm:mt-6 overflow-x-auto px-4 sm:px-8 md:px-10 pb-1 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden cursor-grab active:cursor-grabbing select-none">
+        <div className="flex gap-2.5 sm:gap-3 w-max min-w-full">
           {active.pieces.map((pc) => (
-            <button key={pc._id} type="button" onClick={() => add([pc])} className="w-[calc(50%-5px)] sm:w-[180px] md:w-[200px] shrink-0 snap-start text-left rounded-[14px] bg-white/[0.05] p-2.5 sm:p-3 hover:bg-white/[0.09] transition-colors">
+            <button key={pc._id} type="button" onClick={() => { if (railDrag.current.moved < 8) add([pc]); }} className="w-[calc((100vw-2.5rem-0.625rem)/2)] sm:w-[190px] md:w-[220px] shrink-0 snap-start text-left rounded-[14px] bg-white/[0.05] p-2.5 sm:p-3 hover:bg-white/[0.09] transition-colors">
               <div className="aspect-[4/4.8] sm:aspect-[4/5] bg-[#000d1e] rounded-[10px] overflow-hidden mb-2">
                 {pc.image ? <img src={pc.image} alt={pc.name} className="w-full h-full object-cover" loading="lazy" draggable="false" /> : <div className="w-full h-full flex items-center justify-center text-[#FAE500]/30 font-headline text-xs">ARADA</div>}
               </div>
