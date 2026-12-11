@@ -61,7 +61,7 @@ export default function Products() {
         </div>
       </div>
 
-      <div className="w-full px-4 md:px-8 xl:px-10">
+      <div className="w-full">
         <Lookbook products={list} />
       </div>
 

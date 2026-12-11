@@ -188,7 +188,7 @@ export default function Lookbook({ products = [] }) {
   const go = (dir) => { targetRef.current = Math.round(targetRef.current) + dir; };
 
   return (
-    <section className="relative overflow-hidden bg-[#00142D] mb-12">
+    <section className="relative overflow-hidden mb-12">
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div className="absolute inset-0 bg-[radial-gradient(60%_55%_at_35%_35%,rgba(250,229,0,0.10)_0%,transparent_70%)]"></div>
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#000d1e] to-transparent"></div>
