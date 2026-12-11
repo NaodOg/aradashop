@@ -52,7 +52,7 @@ export default function Lookbook({ products = [] }) {
     const stage = stageRef.current;
     const rail = railRef.current;
     const track = trackRef.current;
-    if (!stage || !rail || !track) return;
+    if (!stage) return;
     let raf = 0;
     const cards = Array.from(stage.querySelectorAll('[data-card]'));
     const pieces = Array.from(track.querySelectorAll('[data-piece]'));
@@ -87,12 +87,15 @@ export default function Lookbook({ products = [] }) {
         el.style.zIndex = String(z);
         el.style.pointerEvents = Math.max(op, 0) < 0.08 ? 'none' : '';
       });
-      const shift = mod(pos * perLook * stride, W);
-      const pad = Math.min(rail.clientWidth * 0.05, 40);
-      track.style.transform = `translate3d(${pad - W - shift}px,0,0)`;
+      if (rail && track) {
+        const shift = mod(pos * perLook * stride, W);
+        const pad = Math.min(rail.clientWidth * 0.05, 40);
+        track.style.transform = `translate3d(${pad - W - shift}px,0,0)`;
+        pieces.forEach((it) => it.classList.toggle('is-on', Number(it.dataset.look) === mod(Math.round(pos), N)));
+      }
       const active = mod(Math.round(pos), N);
       if (activeRef.current !== active) { activeRef.current = active; setIdx(active); }
-      pieces.forEach((it) => it.classList.toggle('is-on', Number(it.dataset.look) === active));
+
       raf = requestAnimationFrame(render);
     };
     raf = requestAnimationFrame(render);
