@@ -206,13 +206,13 @@ export default function Lookbook({ products = [] }) {
         </div>
       </div>
 
-      <div ref={stageRef} className="relative h-[36svh] min-h-[250px] max-h-[360px] sm:h-[clamp(340px,52vw,520px)] sm:min-h-0 sm:max-h-none mt-1 cursor-grab active:cursor-grabbing select-none touch-pan-y" style={{ perspective: '1200px' }}>
+      <div ref={stageRef} className="relative h-[40svh] min-h-[280px] max-h-[390px] sm:h-[clamp(340px,52vw,520px)] sm:min-h-0 sm:max-h-none mt-1 cursor-grab active:cursor-grabbing select-none touch-pan-y" style={{ perspective: '1200px' }}>
         {looks.map((L, i) => {
           const hero = L.pieces[0];
           return (
             <article key={L.name + i} data-card onClick={() => { if (dragRef.current.moved < 8) { const d = mod(i - Math.round(targetRef.current), N); targetRef.current = Math.round(targetRef.current) + (d > N/2 ? d - N : d); } }}
-              className="absolute top-[18px] w-[min(74vw,320px)] aspect-[4/5] rounded-[18px] overflow-hidden border border-white/10 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] will-change-transform"
-              style={{ left: 'calc(50% - min(74vw,320px)/2 - clamp(28px,9vw,150px))', background: `linear-gradient(160deg, ${L.bg}, #000d1e)`, transformOrigin: '50% 100%' }}>
+              className="absolute top-[10px] sm:top-[18px] h-[calc(100%-16px)] sm:h-auto w-auto sm:w-[min(74vw,320px)] aspect-[4/5] rounded-[18px] overflow-hidden border border-white/10 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] will-change-transform left-[10%] sm:left-[calc(50%-min(74vw,320px)/2-clamp(28px,9vw,150px))]"
+              style={{ background: `linear-gradient(160deg, ${L.bg}, #000d1e)`, transformOrigin: '50% 100%' }}>
               {hero.image && <img src={hero.image} alt={hero.name} className="absolute inset-0 w-full h-full object-cover opacity-80" draggable="false" />}
               <div className="absolute inset-0 bg-gradient-to-t from-[#001B3D] via-[#001B3D]/10 to-transparent"></div>
               <div className="absolute left-4 right-4 bottom-[14px] flex justify-between items-baseline gap-3">
