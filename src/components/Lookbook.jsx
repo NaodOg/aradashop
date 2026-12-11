@@ -27,7 +27,7 @@ export default function Lookbook({ products = [] }) {
     if (src.length < 2) return [];
     const names = ['Core Drop', 'Street Uniform', 'Print Studio', 'Addis Edit', 'Night Market', 'Studio Drop'];
     const out = [];
-    const size = src.length <= 4 ? 2 : 3;
+    const size = src.length >= 5 ? 4 : 2;
     for (let i = 0; i < src.length; i += size) {
       const pieces = src.slice(i, i + size);
       if (!pieces.length) break;
