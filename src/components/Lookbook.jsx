@@ -12,8 +12,6 @@ export default function Lookbook({ products = [] }) {
   const navigate = useNavigate();
   const { addItems } = useCart();
   const stageRef = useRef(null);
-  const railRef = useRef(null);
-  const trackRef = useRef(null);
   const [added, setAdded] = useState(0);
   const [bagTotal, setBagTotal] = useState(0);
   const [idx, setIdx] = useState(0);
@@ -21,7 +19,6 @@ export default function Lookbook({ products = [] }) {
   const targetRef = useRef(0);
   const activeRef = useRef(0);
   const dragRef = useRef({ on: false, moved: 0, x: 0, start: 0, id: null });
-  const railDragRef = useRef({ on: false, moved: 0, x: 0, start: 0, id: null });
 
   const looks = useMemo(() => {
     const src = (products || []).filter((p) => p && p.is_available !== false);
@@ -38,8 +35,6 @@ export default function Lookbook({ products = [] }) {
   }, [products]);
 
   const N = looks.length;
-  const flat = useMemo(() => looks.flatMap((L, li) => L.pieces.map((pc, pi) => ({ ...pc, li, pi }))), [looks]);
-  const railItems = useMemo(() => (flat.length ? Array.from({ length: 3 }, () => flat).flat() : []), [flat]);
 
   const add = (list) => {
     list.forEach((p) => addItems(p, [{ size: defaultSize(p), quantity: 1 }]));
@@ -50,15 +45,9 @@ export default function Lookbook({ products = [] }) {
   useEffect(() => {
     if (!N) return;
     const stage = stageRef.current;
-    const rail = railRef.current;
-    const track = trackRef.current;
     if (!stage) return;
     let raf = 0;
     const cards = Array.from(stage.querySelectorAll('[data-card]'));
-    const pieces = Array.from(track.querySelectorAll('[data-piece]'));
-    const stride = 170;
-    const perLook = Math.max(looks[0]?.pieces.length || 1, 1);
-    const W = Math.max(flat.length * stride, 1);
     const render = () => {
       posRef.current += (targetRef.current - posRef.current) * 0.14;
       if (Math.abs(targetRef.current - posRef.current) < 0.001) posRef.current = targetRef.current;
@@ -87,12 +76,6 @@ export default function Lookbook({ products = [] }) {
         el.style.zIndex = String(z);
         el.style.pointerEvents = Math.max(op, 0) < 0.08 ? 'none' : '';
       });
-      if (rail && track) {
-        const shift = mod(pos * perLook * stride, W);
-        const pad = Math.min(rail.clientWidth * 0.05, 40);
-        track.style.transform = `translate3d(${pad - W - shift}px,0,0)`;
-        pieces.forEach((it) => it.classList.toggle('is-on', Number(it.dataset.look) === mod(Math.round(pos), N)));
-      }
       const active = mod(Math.round(pos), N);
       if (activeRef.current !== active) { activeRef.current = active; setIdx(active); }
 
@@ -100,7 +83,7 @@ export default function Lookbook({ products = [] }) {
     };
     raf = requestAnimationFrame(render);
     return () => cancelAnimationFrame(raf);
-  }, [N, flat.length, looks]);
+  }, [N, looks]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -134,39 +117,8 @@ export default function Lookbook({ products = [] }) {
   }, [N]);
 
   useEffect(() => {
-    const rail = railRef.current; if (!rail || !N) return;
-    const onDown = (e) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      railDragRef.current = { on: true, moved: 0, x: e.clientX, start: targetRef.current, id: e.pointerId };
-      rail.setPointerCapture?.(e.pointerId);
-    };
-    const onMove = (e) => {
-      const d = railDragRef.current; if (!d.on) return;
-      const dx = e.clientX - d.x;
-      if (Math.abs(dx) > 4) d.moved = Math.max(d.moved, Math.abs(dx));
-      if (d.moved > 4) targetRef.current = d.start - dx / 320;
-    };
-    const onUp = () => {
-      const d = railDragRef.current; if (!d.on) return;
-      targetRef.current = Math.round(targetRef.current);
-      d.on = false;
-    };
-    rail.addEventListener('pointerdown', onDown);
-    rail.addEventListener('pointermove', onMove);
-    rail.addEventListener('pointerup', onUp);
-    rail.addEventListener('pointercancel', onUp);
-    return () => {
-      rail.removeEventListener('pointerdown', onDown);
-      rail.removeEventListener('pointermove', onMove);
-      rail.removeEventListener('pointerup', onUp);
-      rail.removeEventListener('pointercancel', onUp);
-    };
-  }, [N]);
-
-  useEffect(() => {
     const stage = stageRef.current;
-    const rail = railRef.current;
-    if (!stage || !rail || !N) return;
+    if (!stage || !N) return;
     const onWheel = (e) => {
       const dx = Math.abs(e.deltaX);
       const dy = Math.abs(e.deltaY);
@@ -180,10 +132,8 @@ export default function Lookbook({ products = [] }) {
       }
     };
     stage.addEventListener('wheel', onWheel, { passive: false });
-    rail.addEventListener('wheel', onWheel, { passive: false });
     return () => {
       stage.removeEventListener('wheel', onWheel);
-      rail.removeEventListener('wheel', onWheel);
       clearTimeout(onWheel._t);
     };
   }, [N]);
