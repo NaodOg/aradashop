@@ -240,18 +240,33 @@ export default function Lookbook({ products = [] }) {
 
       <div ref={railRef} className="relative overflow-hidden border-t border-white/10 py-4 cursor-grab active:cursor-grabbing select-none touch-pan-y" style={{ WebkitMaskImage: 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)', maskImage: 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)' }}>
         <div ref={trackRef} className="flex gap-3 w-max will-change-transform px-4">
-          {railItems.map((pc, i) => (
-            <button key={`${pc._id}-${i}`} data-look={pc.li} type="button" onClick={() => { if (railDragRef.current.moved < 8) add([pc]); }} className="rail-piece w-[150px] shrink-0 text-left border border-white/10 bg-white/[0.03] p-3 opacity-45 hover:opacity-100 hover:border-[#FAE500]/30 transition-all [&.is-on]:opacity-100 [&.is-on]:bg-white/[0.07] [&.is-on]:border-[#FAE500]/25">
-              <div className="aspect-[4/3] bg-[#000d1e] border border-white/5 overflow-hidden mb-3">
+          {railItems.map((pc, i) => {
+            const look = looks[pc.li];
+            return (
+            <button key={`${look?.name || pc.li}-${pc._id}-${i}`} data-look={pc.li} type="button" onClick={() => { if (railDragRef.current.moved < 8) { const d = mod(pc.li - Math.round(targetRef.current), N); targetRef.current = Math.round(targetRef.current) + (d > N/2 ? d - N : d); } }} className="rail-piece w-[170px] shrink-0 text-left border border-white/10 bg-white/[0.03] p-3 opacity-45 hover:opacity-100 hover:border-[#FAE500]/30 transition-all [&.is-on]:opacity-100 [&.is-on]:bg-white/[0.07] [&.is-on]:border-[#FAE500]/35">
+              <div className="aspect-[4/5] bg-[#000d1e] border border-white/5 overflow-hidden mb-3">
                 {pc.image ? <img src={pc.image} alt={pc.name} className="w-full h-full object-cover" loading="lazy" draggable="false" /> : <div className="w-full h-full flex items-center justify-center text-[#FAE500]/30 font-headline text-xs">ARADA</div>}
               </div>
+              <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#FAE500] mb-1">{look?.name}</p>
               <p className="font-headline text-[11px] font-bold uppercase tracking-tight text-white leading-tight line-clamp-2 min-h-[2.2em]">{pc.name}</p>
-              <div className="mt-2 flex items-center justify-between gap-2"><span className="font-mono text-[10px] text-[#FAE500]">{fmt(pc.price)}</span><span className="w-6 h-6 border border-white/20 text-white grid place-items-center text-sm">+</span></div>
+              <div className="mt-2 flex items-center justify-between gap-2"><span className="font-mono text-[10px] text-[#FAE500]">{fmt(pc.price)}</span><span className="text-[9px] font-mono uppercase tracking-widest text-[#8e9099]">Focus</span></div>
             </button>
-          ))}
+          );})}
         </div>
       </div>
-      <p className="px-5 md:px-8 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#8e9099] border-t border-white/5">Drag, swipe, or scroll horizontally - click a piece to add it (apparel defaults to size M)</p>
+      <div className="px-5 md:px-8 py-4 border-t border-white/5 flex flex-wrap gap-3 items-center">
+        {active.pieces.map((pc) => (
+          <button key={pc._id} type="button" onClick={() => add([pc])} className="flex items-center gap-3 border border-white/10 bg-white/[0.03] hover:border-[#FAE500]/30 hover:bg-white/[0.06] transition-colors pr-4">
+            <div className="w-12 h-12 bg-[#000d1e] border-r border-white/10 overflow-hidden shrink-0">
+              {pc.image ? <img src={pc.image} alt={pc.name} className="w-full h-full object-cover" loading="lazy" draggable="false" /> : null}
+            </div>
+            <span className="font-headline text-[10px] font-bold uppercase tracking-tight text-white">{pc.name}</span>
+            <span className="font-mono text-[10px] text-[#FAE500]">{fmt(pc.price)}</span>
+            <span className="text-white/50 text-sm">+</span>
+          </button>
+        ))}
+        <span className="self-center font-mono text-[10px] uppercase tracking-[0.2em] text-[#8e9099] md:ml-auto">Drag/swipe runway - click rail item to focus look - click piece to add</span>
+      </div>
     </section>
   );
 }
