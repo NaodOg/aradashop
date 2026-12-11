@@ -120,6 +120,33 @@ export default function Lookbook({ products = [] }) {
   }, [N]);
 
   useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const onDown = (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      railDrag.current = { down: true, moved: 0, x: e.clientX, left: rail.scrollLeft };
+      rail.setPointerCapture?.(e.pointerId);
+    };
+    const onMove = (e) => {
+      const d = railDrag.current; if (!d.down) return;
+      const dx = e.clientX - d.x;
+      if (Math.abs(dx) > 4) d.moved = Math.max(d.moved, Math.abs(dx));
+      if (d.moved > 4) rail.scrollLeft = d.left - dx;
+    };
+    const onUp = () => { railDrag.current.down = false; };
+    rail.addEventListener('pointerdown', onDown);
+    rail.addEventListener('pointermove', onMove);
+    rail.addEventListener('pointerup', onUp);
+    rail.addEventListener('pointercancel', onUp);
+    return () => {
+      rail.removeEventListener('pointerdown', onDown);
+      rail.removeEventListener('pointermove', onMove);
+      rail.removeEventListener('pointerup', onUp);
+      rail.removeEventListener('pointercancel', onUp);
+    };
+  }, [idx]);
+
+  useEffect(() => {
     const stage = stageRef.current;
     if (!stage || !N) return;
     const onWheel = (e) => {
