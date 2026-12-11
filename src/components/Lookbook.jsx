@@ -24,11 +24,12 @@ export default function Lookbook({ products = [] }) {
     const src = (products || []).filter((p) => p && p.is_available !== false);
     if (src.length < 2) return [];
     const names = ['Core Drop', 'Street Uniform', 'Print Studio', 'Addis Edit', 'Night Market', 'Studio Drop'];
-    const chunkSize = src.length >= 8 ? 2 : 1;
+    const chunkSize = 2;
     const out = [];
     for (let i = 0; i < src.length; i += chunkSize) {
       const pieces = src.slice(i, i + chunkSize);
       if (!pieces.length) break;
+      if (pieces.length === 1 && out.length) { out[out.length - 1].pieces.push(pieces[0]); break; }
       out.push({ name: names[out.length] || `Look ${out.length + 1}`, bg: BG[out.length % BG.length], pieces });
     }
     return out.slice(0, 6);
