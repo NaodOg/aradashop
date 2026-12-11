@@ -25,15 +25,16 @@ export default function Lookbook({ products = [] }) {
   const looks = useMemo(() => {
     const src = (products || []).filter((p) => p && p.is_available !== false);
     if (src.length < 2) return [];
-    const names = ['Core Drop', 'Street Uniform', 'Print Studio', 'Addis Edit'];
+    const names = ['Core Drop', 'Street Uniform', 'Print Studio', 'Addis Edit', 'Night Market'];
+    const chunkSize = src.length <= 5 ? 1 : 2;
     const out = [];
-    for (let i = 0; i < src.length; i += 3) {
-      const pieces = src.slice(i, i + 3);
-      if (pieces.length < 2 && out.length) { out[out.length - 1].pieces.push(...pieces); break; }
-      if (pieces.length < 2) break;
+    for (let i = 0; i < src.length; i += chunkSize) {
+      const pieces = src.slice(i, i + chunkSize);
+      if (pieces.length < 1) break;
+      if (pieces.length === 1 && out.length && src.length > 5) { out[out.length - 1].pieces.push(...pieces); break; }
       out.push({ name: names[out.length] || `Look ${out.length + 1}`, bg: BG[out.length % BG.length], pieces });
     }
-    return out.slice(0, 4);
+    return out.slice(0, 5);
   }, [products]);
 
   const N = looks.length;
@@ -61,7 +62,7 @@ export default function Lookbook({ products = [] }) {
       posRef.current += (targetRef.current - posRef.current) * 0.14;
       if (Math.abs(targetRef.current - posRef.current) < 0.001) posRef.current = targetRef.current;
       const pos = posRef.current;
-      const spread = Math.min(stage.clientWidth * 0.085, 92);
+      const spread = Math.min(stage.clientWidth * 0.11, 140);
       cards.forEach((el, i) => {
         const raw = i - pos;
         let s = mod(raw + N, N);
@@ -74,7 +75,10 @@ export default function Lookbook({ products = [] }) {
         } else {
           // stacked behind to the right
           const d = Math.max(0, s);
-          tx = d * spread; ty = -d * 10; sc = Math.max(1 - d * 0.1, 0.55); blur = d === 0 ? 0 : 1.8 + d * 2.4; op = Math.max(1 - d * 0.18, 0.2); bri = Math.max(1 - d * 0.12, 0.55); z = 100 - Math.round(d * 10);
+          tx = d * spread; ty = -d * 8; sc = Math.max(1 - d * 0.075, 0.62);
+          blur = d === 0 ? 0 : 1.2 + d * 1.8;
+          op = d <= 4 ? Math.max(1 - d * 0.14, 0.28) : 0;
+          bri = Math.max(1 - d * 0.1, 0.55); z = 100 - Math.round(d * 10);
         }
         el.style.transform = `translate3d(${tx}px,${ty}px,${-Math.max(s,0) * 70}px) scale(${sc})`;
         el.style.filter = `blur(${blur.toFixed(2)}px) brightness(${bri.toFixed(2)}) saturate(${(0.85 + bri * 0.15).toFixed(2)})`;

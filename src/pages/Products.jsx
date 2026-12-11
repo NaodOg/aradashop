@@ -41,7 +41,7 @@ export default function Products() {
 
   return (
     <div className="min-h-screen bg-[#001b3d] text-[#e2e2e2] pb-20 pt-28 font-sans page-fade">
-      <div className="max-w-[1280px] mx-auto px-6 md:px-10">
+      <div className="w-full px-4 md:px-8 xl:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-white/10 pb-6 mb-8">
           <div>
             <nav className="font-mono text-xs text-[#8e9099] tracking-wide mb-3">
@@ -59,8 +59,13 @@ export default function Products() {
             </p>
           )}
         </div>
+      </div>
 
+      <div className="w-full px-4 md:px-8 xl:px-10">
         <Lookbook products={list} />
+      </div>
+
+      <div className="w-full px-4 md:px-8 xl:px-10">
 
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-white/10 pb-5 mb-10">
           <div className="flex items-center gap-x-6 gap-y-2 overflow-x-auto">
