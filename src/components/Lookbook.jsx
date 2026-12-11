@@ -15,6 +15,7 @@ export default function Lookbook({ products = [] }) {
   const railRef = useRef(null);
   const trackRef = useRef(null);
   const [added, setAdded] = useState(0);
+  const [bagTotal, setBagTotal] = useState(0);
   const [idx, setIdx] = useState(0);
   const posRef = useRef(0);
   const targetRef = useRef(0);
@@ -43,6 +44,7 @@ export default function Lookbook({ products = [] }) {
   const add = (list) => {
     list.forEach((p) => addItems(p, [{ size: defaultSize(p), quantity: 1 }]));
     setAdded((n) => n + list.length);
+    setBagTotal((t) => t + list.reduce((s, x) => s + Number(x.price || 0), 0));
   };
 
   useEffect(() => {
@@ -188,85 +190,68 @@ export default function Lookbook({ products = [] }) {
   const go = (dir) => { targetRef.current = Math.round(targetRef.current) + dir; };
 
   return (
-    <section className="relative overflow-hidden mb-12">
+    <section className="relative overflow-hidden mb-10 md:mb-12">
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div className="absolute inset-0 bg-[radial-gradient(60%_55%_at_35%_35%,rgba(250,229,0,0.10)_0%,transparent_70%)]"></div>
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#000d1e] to-transparent"></div>
       </div>
-      <div className="relative p-5 md:p-8 border-b border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="relative px-4 sm:px-8 md:px-10 pt-6 md:pt-8 flex flex-wrap justify-between items-end gap-4">
         <div>
           <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-[#FAE500] mb-3 block">The Arada Lookbook</span>
-          <h2 className="font-headline text-3xl md:text-5xl font-black uppercase tracking-tighter text-white leading-[0.95]">Walk the looks.<br/><span className="text-transparent text-outline-yellow">Build the drop.</span></h2>
+          <h2 className="font-headline text-[28px] sm:text-4xl md:text-5xl font-black uppercase tracking-tighter text-white leading-[0.95] max-w-[14ch]">Walk the looks.<br/><span className="text-transparent text-outline-yellow">Build the drop.</span></h2>
         </div>
-        <div className="flex items-center gap-4">
-          <div className="text-right">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8e9099]">{added} item{added === 1 ? '' : 's'} added</p>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8e9099]">from this lookbook</p>
-          </div>
-          <button onClick={() => navigate('/cart')} className="bg-[#FAE500] text-[#001B3D] font-headline font-black uppercase tracking-[0.15em] px-5 py-3 text-[11px] hover:bg-white transition-colors">Go to Cart</button>
+        <div className="flex items-center gap-3 text-[#8e9099] ml-auto">
+          <span className="font-mono text-sm whitespace-nowrap"><b className="text-[#e2e2e2] font-semibold">{added} item{added === 1 ? '' : 's'}</b> <span className="mx-1">·</span> <span>{fmt(bagTotal)}</span></span>
+          <button onClick={() => navigate('/cart')} className="bg-[#FAE500] text-[#001B3D] font-headline font-black uppercase tracking-[0.12em] px-4 sm:px-5 py-2.5 text-[11px] hover:bg-white transition-colors rounded-full">Cart</button>
         </div>
       </div>
 
-      <div ref={stageRef} className="relative h-[340px] sm:h-[420px] md:h-[500px] cursor-grab active:cursor-grabbing select-none touch-pan-y" style={{ perspective: '1200px' }}>
+      <div ref={stageRef} className="relative h-[clamp(380px,62vw,520px)] mt-2 cursor-grab active:cursor-grabbing select-none touch-pan-y" style={{ perspective: '1200px' }}>
         {looks.map((L, i) => {
           const hero = L.pieces[0];
           return (
             <article key={L.name + i} data-card onClick={() => { if (dragRef.current.moved < 8) { const d = mod(i - Math.round(targetRef.current), N); targetRef.current = Math.round(targetRef.current) + (d > N/2 ? d - N : d); } }}
-              className="absolute top-6 left-1/2 w-[min(68vw,300px)] aspect-[4/5] -translate-x-[62%] rounded-sm overflow-hidden border border-white/10 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] will-change-transform"
-              style={{ background: `linear-gradient(160deg, ${L.bg}, #000d1e)`, transformOrigin: '50% 85%' }}>
+              className="absolute top-[18px] w-[min(74vw,320px)] aspect-[4/5] rounded-[18px] overflow-hidden border border-white/10 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] will-change-transform"
+              style={{ left: 'calc(50% - min(74vw,320px)/2 - clamp(28px,9vw,150px))', background: `linear-gradient(160deg, ${L.bg}, #000d1e)`, transformOrigin: '50% 100%' }}>
               {hero.image && <img src={hero.image} alt={hero.name} className="absolute inset-0 w-full h-full object-cover opacity-80" draggable="false" />}
               <div className="absolute inset-0 bg-gradient-to-t from-[#001B3D] via-[#001B3D]/10 to-transparent"></div>
-              <div className="absolute left-4 right-4 bottom-4 flex justify-between items-end gap-3">
-                <div><p className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#FAE500] mb-1">Look {i + 1}</p><h3 className="font-headline text-lg md:text-xl font-black uppercase tracking-tighter text-white leading-none">{L.name}</h3></div>
-                <span className="font-mono text-[10px] text-[#C6C6C7] uppercase tracking-widest">{L.pieces.length} pieces</span>
+              <div className="absolute left-4 right-4 bottom-[14px] flex justify-between items-baseline gap-3">
+                <div><p className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#FAE500] mb-1">Look {i + 1}</p><h3 className="font-headline text-[18px] md:text-xl font-black uppercase tracking-tighter text-white leading-none">{L.name}</h3></div>
+                <span className="font-mono text-[12px] text-white/70">{L.pieces.length} pieces</span>
               </div>
             </article>
           );
         })}
       </div>
 
-      <div className="relative px-5 md:px-8 py-5 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="relative px-4 sm:px-8 md:px-10 pt-5 flex flex-wrap gap-x-7 gap-y-4 items-center justify-between">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#FAE500] mb-1">Selected look</p>
-          <h3 className="font-headline text-2xl font-black uppercase tracking-tighter text-white">{active.name}</h3>
-          <p className="font-mono text-xs text-[#8e9099] mt-1">{active.pieces.map(p => p.name).join(' / ')}</p>
+          <h3 className="font-headline text-[clamp(18px,2.4vw,24px)] font-medium uppercase tracking-tight text-white">{active.name}</h3>
+          <p className="font-body text-sm text-[#8e9099] mt-1.5">{active.pieces.map(p => p.name).join(' / ')}</p>
         </div>
-        <div className="flex items-center gap-2 flex-wrap">
-          <button onClick={() => go(-1)} aria-label="Previous look" className="w-11 h-11 border border-white/20 text-white hover:border-[#FAE500] hover:text-[#FAE500] transition-colors"><span className="material-symbols-outlined">west</span></button>
-          <button onClick={() => go(1)} aria-label="Next look" className="w-11 h-11 border border-white/20 text-white hover:border-[#FAE500] hover:text-[#FAE500] transition-colors"><span className="material-symbols-outlined">east</span></button>
-          <button onClick={() => add(active.pieces)} className="h-11 px-5 bg-[#FAE500] text-[#001B3D] font-headline font-black uppercase tracking-[0.15em] text-[11px] hover:bg-white transition-colors">Add Full Look</button>
+        <div className="flex items-center gap-2.5">
+          <button onClick={() => go(-1)} aria-label="Previous look" className="w-11 h-11 rounded-full border border-white/30 text-white hover:border-[#FAE500] hover:text-[#FAE500] transition-colors grid place-items-center"><span className="material-symbols-outlined text-[20px]">west</span></button>
+          <button onClick={() => go(1)} aria-label="Next look" className="w-11 h-11 rounded-full border border-white/30 text-white hover:border-[#FAE500] hover:text-[#FAE500] transition-colors grid place-items-center"><span className="material-symbols-outlined text-[20px]">east</span></button>
+          <button onClick={() => add(active.pieces)} className="h-11 px-5 bg-[#FAE500] text-[#001B3D] font-headline font-black uppercase tracking-[0.08em] text-[13px] hover:bg-white transition-colors rounded-full">Add Full Look</button>
         </div>
       </div>
 
-      <div ref={railRef} className="relative overflow-hidden border-t border-white/10 py-4 cursor-grab active:cursor-grabbing select-none touch-pan-y" style={{ WebkitMaskImage: 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)', maskImage: 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)' }}>
+      <div ref={railRef} className="relative overflow-hidden mt-7 cursor-grab active:cursor-grabbing select-none touch-pan-y" style={{ WebkitMaskImage: 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)', maskImage: 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)' }}>
         <div ref={trackRef} className="flex gap-3 w-max will-change-transform px-4">
           {railItems.map((pc, i) => {
             const look = looks[pc.li];
             return (
-            <button key={`${look?.name || pc.li}-${pc._id}-${i}`} data-look={pc.li} type="button" onClick={() => { if (railDragRef.current.moved < 8) { const d = mod(pc.li - Math.round(targetRef.current), N); targetRef.current = Math.round(targetRef.current) + (d > N/2 ? d - N : d); } }} className="rail-piece w-[170px] shrink-0 text-left border border-white/10 bg-white/[0.03] p-3 opacity-45 hover:opacity-100 hover:border-[#FAE500]/30 transition-all [&.is-on]:opacity-100 [&.is-on]:bg-white/[0.07] [&.is-on]:border-[#FAE500]/35">
-              <div className="aspect-[4/5] bg-[#000d1e] border border-white/5 overflow-hidden mb-3">
+            <button key={`${look?.name || pc.li}-${pc._id}-${i}`} data-look={pc.li} type="button" onClick={() => { if (railDragRef.current.moved < 8) add([pc]); }} className="rail-piece w-[150px] sm:w-[170px] shrink-0 text-left rounded-[14px] bg-white/[0.05] p-3 opacity-45 hover:opacity-100 transition-all [&.is-on]:opacity-100 [&.is-on]:bg-white/[0.11]">
+              <div className="aspect-[4/5] bg-[#000d1e] rounded-[10px] overflow-hidden mb-2">
                 {pc.image ? <img src={pc.image} alt={pc.name} className="w-full h-full object-cover" loading="lazy" draggable="false" /> : <div className="w-full h-full flex items-center justify-center text-[#FAE500]/30 font-headline text-xs">ARADA</div>}
               </div>
-              <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#FAE500] mb-1">{look?.name}</p>
-              <p className="font-headline text-[11px] font-bold uppercase tracking-tight text-white leading-tight line-clamp-2 min-h-[2.2em]">{pc.name}</p>
-              <div className="mt-2 flex items-center justify-between gap-2"><span className="font-mono text-[10px] text-[#FAE500]">{fmt(pc.price)}</span><span className="text-[9px] font-mono uppercase tracking-widest text-[#8e9099]">Focus</span></div>
+              <p className="font-body text-[13px] text-white leading-tight line-clamp-2 min-h-[2.2em]">{pc.name}</p>
+              <div className="mt-1.5 flex items-center justify-between gap-2"><span className="font-mono text-[12px] text-[#8e9099]">{fmt(pc.price)}</span><span className="w-[26px] h-[26px] rounded-full border border-white/40 text-white grid place-items-center text-[15px] leading-none">+</span></div>
             </button>
           );})}
         </div>
       </div>
-      <div className="px-5 md:px-8 py-4 border-t border-white/5 flex flex-wrap gap-3 items-center">
-        {active.pieces.map((pc) => (
-          <button key={pc._id} type="button" onClick={() => add([pc])} className="flex items-center gap-3 border border-white/10 bg-white/[0.03] hover:border-[#FAE500]/30 hover:bg-white/[0.06] transition-colors pr-4">
-            <div className="w-12 h-12 bg-[#000d1e] border-r border-white/10 overflow-hidden shrink-0">
-              {pc.image ? <img src={pc.image} alt={pc.name} className="w-full h-full object-cover" loading="lazy" draggable="false" /> : null}
-            </div>
-            <span className="font-headline text-[10px] font-bold uppercase tracking-tight text-white">{pc.name}</span>
-            <span className="font-mono text-[10px] text-[#FAE500]">{fmt(pc.price)}</span>
-            <span className="text-white/50 text-sm">+</span>
-          </button>
-        ))}
-        <span className="self-center font-mono text-[10px] uppercase tracking-[0.2em] text-[#8e9099] md:ml-auto">Drag/swipe runway - click rail item to focus look - click piece to add</span>
-      </div>
+      <p className="px-4 sm:px-8 md:px-10 pt-3 pb-2 font-body text-[13px] text-[#8e9099]">Drag the runway or the rail. Tap a piece to add it.</p>
     </section>
   );
 }
