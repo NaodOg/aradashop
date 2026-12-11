@@ -210,7 +210,7 @@ export default function Lookbook({ products = [] }) {
         {looks.map((L, i) => {
           const hero = L.pieces[0];
           return (
-            <article key={L.name + i} data-card onClick={() => { if (dragRef.current.moved < 8) { const d = mod(i - Math.round(targetRef.current), N); targetRef.current = Math.round(targetRef.current) + (d > N/2 ? d - N : d); } }}
+            <article key={L.name + i} data-card onClick={() => { if (dragRef.current.moved < 8) { const current = Math.round(targetRef.current); if (mod(i, N) === mod(current, N)) { navigate(`/product/${hero._id}`); } else { const d = mod(i - current, N); targetRef.current = current + (d > N/2 ? d - N : d); } } }}
               className="absolute top-[10px] sm:top-[18px] h-[calc(100%-16px)] sm:h-auto w-auto sm:w-[min(74vw,320px)] aspect-[4/5] rounded-[18px] overflow-hidden border border-white/10 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] will-change-transform left-[10%] sm:left-[calc(50%-min(74vw,320px)/2-clamp(28px,9vw,150px))]"
               style={{ background: `linear-gradient(160deg, ${L.bg}, #000d1e)`, transformOrigin: '50% 100%' }}>
               {hero.image && <img src={hero.image} alt={hero.name} className="absolute inset-0 w-full h-full object-cover opacity-80" draggable="false" />}
@@ -241,7 +241,7 @@ export default function Lookbook({ products = [] }) {
           {railItems.map((pc, i) => {
             const look = looks[pc.li];
             return (
-            <button key={`${look?.name || pc.li}-${pc._id}-${i}`} data-look={pc.li} type="button" onClick={() => { if (railDragRef.current.moved < 8) add([pc]); }} className="rail-piece w-[132px] sm:w-[160px] shrink-0 text-left rounded-[14px] bg-white/[0.05] p-2.5 sm:p-3 opacity-45 hover:opacity-100 transition-all [&.is-on]:opacity-100 [&.is-on]:bg-white/[0.11]">
+            <button key={`${look?.name || pc.li}-${pc._id}-${i}`} data-look={pc.li} type="button" className="rail-piece w-[132px] sm:w-[160px] shrink-0 text-left rounded-[14px] bg-white/[0.05] p-2.5 sm:p-3 opacity-45 hover:opacity-100 transition-all [&.is-on]:opacity-100 [&.is-on]:bg-white/[0.11]">
               <div className="aspect-[4/4.6] sm:aspect-[4/5] bg-[#000d1e] rounded-[10px] overflow-hidden mb-2">
                 {pc.image ? <img src={pc.image} alt={pc.name} className="w-full h-full object-cover" loading="lazy" draggable="false" /> : <div className="w-full h-full flex items-center justify-center text-[#FAE500]/30 font-headline text-xs">ARADA</div>}
               </div>
