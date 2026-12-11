@@ -236,22 +236,20 @@ export default function Lookbook({ products = [] }) {
         </div>
       </div>
 
-      <div ref={railRef} className="relative overflow-hidden mt-3 sm:mt-6 cursor-grab active:cursor-grabbing select-none touch-pan-y" style={{ WebkitMaskImage: 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)', maskImage: 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)' }}>
-        <div ref={trackRef} className="flex gap-2.5 sm:gap-3 w-max will-change-transform px-4">
-          {railItems.map((pc, i) => {
-            const look = looks[pc.li];
-            return (
-            <button key={`${look?.name || pc.li}-${pc._id}-${i}`} data-look={pc.li} type="button" onClick={() => { if (railDragRef.current.moved < 8) add([pc]); }} className="rail-piece w-[132px] sm:w-[160px] shrink-0 text-left rounded-[14px] bg-white/[0.05] p-2.5 sm:p-3 opacity-45 hover:opacity-100 transition-all [&.is-on]:opacity-100 [&.is-on]:bg-white/[0.11]">
-              <div className="aspect-[4/4.6] sm:aspect-[4/5] bg-[#000d1e] rounded-[10px] overflow-hidden mb-2">
+      <div className="relative mt-3 sm:mt-6 px-4 sm:px-8 md:px-10">
+        <div className="flex gap-2.5 sm:gap-3 overflow-x-auto pb-1 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {active.pieces.map((pc) => (
+            <button key={pc._id} type="button" onClick={() => add([pc])} className="w-[calc(50%-5px)] sm:w-[180px] md:w-[200px] shrink-0 snap-start text-left rounded-[14px] bg-white/[0.05] p-2.5 sm:p-3 hover:bg-white/[0.09] transition-colors">
+              <div className="aspect-[4/4.8] sm:aspect-[4/5] bg-[#000d1e] rounded-[10px] overflow-hidden mb-2">
                 {pc.image ? <img src={pc.image} alt={pc.name} className="w-full h-full object-cover" loading="lazy" draggable="false" /> : <div className="w-full h-full flex items-center justify-center text-[#FAE500]/30 font-headline text-xs">ARADA</div>}
               </div>
               <p className="font-body text-[12px] sm:text-[13px] text-white leading-tight line-clamp-1">{pc.name}</p>
               <div className="mt-1 flex items-center justify-between gap-2"><span className="font-mono text-[11px] sm:text-[12px] text-[#8e9099]">{fmt(pc.price)}</span><span className="w-[24px] h-[24px] sm:w-[26px] sm:h-[26px] rounded-full border border-white/40 text-white grid place-items-center text-[14px] leading-none">+</span></div>
             </button>
-          );})}
+          ))}
         </div>
       </div>
-      <p className="px-4 sm:px-8 md:px-10 pt-2 pb-1 font-body text-[12px] sm:text-[13px] text-[#8e9099]">Drag the runway or the rail. Tap a piece to add it.</p>
+      <p className="px-4 sm:px-8 md:px-10 pt-2 pb-1 font-body text-[12px] sm:text-[13px] text-[#8e9099]">Drag the runway. Tap a piece to add it.</p>
     </section>
   );
 }
