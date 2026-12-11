@@ -217,7 +217,7 @@ export default function Lookbook({ products = [] }) {
               <div className="absolute inset-0 bg-gradient-to-t from-[#001B3D] via-[#001B3D]/10 to-transparent"></div>
               <div className="absolute left-4 right-4 bottom-[14px] flex justify-between items-baseline gap-3">
                 <div><p className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#FAE500] mb-1">Look {i + 1}</p><h3 className="font-headline text-[18px] md:text-xl font-black uppercase tracking-tighter text-white leading-none">{L.name}</h3></div>
-                <span className="font-mono text-[12px] text-white/70">{L.pieces.length} pieces</span>
+                <span className="font-mono text-[12px] text-[#FAE500]">{fmt(L.pieces[0]?.price || 0)}</span>
               </div>
             </article>
           );
